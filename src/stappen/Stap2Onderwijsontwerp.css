@@ -1,0 +1,171 @@
+/* =====================================
+   STAP 2 · ONDERWIJSONTWERP
+   Rustige ontwerpstudio-stijl
+===================================== */
+
+.stap2 {
+  color: #111111;
+}
+
+/* Kop */
+
+.stap2 .stap-kop {
+  margin-bottom: 2rem !important;
+}
+
+.stap2 .stap-titel-rij {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.85rem !important;
+}
+
+.stap2 .stap-icoon-img {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  flex: 0 0 20px !important;
+
+  display: inline-block !important;
+  object-fit: contain !important;
+}
+
+.stap2 .stap-titel {
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: #111111 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  letter-spacing: -0.02em !important;
+}
+
+.stap2 .step-intro {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: #4b5563 !important;
+
+  max-width: 800px !important;
+  margin: 1.5rem 0 2rem 0 !important;
+}
+
+/* Algemene blokken in Stap 2 */
+
+.stap2 .summary-box,
+.stap2 .card,
+.stap2 .form-section {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  border-top: 1px solid #e5e7eb !important;
+
+  padding: 1.25rem 0 !important;
+  margin: 0 !important;
+}
+
+/* Laatste blok onderlijn */
+
+.stap2 .summary-box:last-of-type,
+.stap2 .card:last-of-type,
+.stap2 .form-section:last-of-type {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Koppen niet paars */
+
+.stap2 h1,
+.stap2 h2,
+.stap2 h3,
+.stap2 h4 {
+  color: #111111 !important;
+}
+
+/* Subkoppen */
+
+.stap2 h3 {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  margin: 0 0 0.75rem 0 !important;
+}
+
+/* Tekst */
+
+.stap2 p {
+  color: #4b5563 !important;
+  line-height: 1.6 !important;
+}
+
+/* Velden */
+
+.stap2 input,
+.stap2 textarea,
+.stap2 select {
+  width: 100% !important;
+
+  background: #ffffff !important;
+  color: #111111 !important;
+
+  border: 1px solid #e5e7eb !important;
+  border-radius: 10px !important;
+
+  padding: 0.75rem 0.9rem !important;
+
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+
+  box-shadow: none !important;
+}
+
+.stap2 textarea {
+  min-height: 120px !important;
+  resize: vertical !important;
+}
+
+.stap2 input:focus,
+.stap2 textarea:focus,
+.stap2 select:focus {
+  outline: none !important;
+  border-color: #c9a227 !important;
+}
+
+/* Knoppen in Stap 2 */
+
+.stap2 button {
+  box-shadow: none !important;
+}
+
+/* Oude paarse/blauwe accenten neutraliseren */
+
+.stap2 .badge,
+.stap2 .chip,
+.stap2 .tag,
+.stap2 .gekozen-badge {
+  background: transparent !important;
+  color: #111111 !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  padding: 0 !important;
+
+  box-shadow: none !important;
+}
+
+.stap2 .badge::before,
+.stap2 .chip::before,
+.stap2 .tag::before,
+.stap2 .gekozen-badge::before {
+  content: "[" !important;
+  color: #9ca3af !important;
+}
+
+.stap2 .badge::after,
+.stap2 .chip::after,
+.stap2 .tag::after,
+.stap2 .gekozen-badge::after {
+  content: "]" !important;
+  color: #9ca3af !important;
+}

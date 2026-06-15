@@ -1,0 +1,4288 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --blue-dark: #063b74;
+  --blue: #0b4a8b;
+  --blue-mid: #0a75c4;
+  --blue-light: #eaf3fc;
+
+  --purple: #6750a4;
+  --purple-light: #f4f0ff;
+
+  --yellow: #f5a623;
+
+  --bg: #eef3f8;
+  --card: #ffffff;
+  --soft-card: #f8fbff;
+
+  --text: #102033;
+  --text-soft: #5b6b7c;
+  --border: #dce8f4;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+
+  --shadow-soft: 0 12px 32px rgba(11, 74, 139, 0.08);
+  --transition: 0.22s ease;
+}
+
+/* =========================
+   BASIS
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+}
+
+.main {
+  flex: 1;
+  padding: 56px;
+  overflow-x: hidden;
+}
+
+.card {
+  max-width: 1080px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: 56px;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-block {
+  margin-top: 40px;
+  margin-bottom: 32px;
+  padding-top: 32px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.form-block h2 {
+  margin: 0 0 24px;
+  color: var(--blue);
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.form-block h3,
+.summary-box h3 {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #f4f0ff 0%, #ebe4ff 100%);
+  color: var(--purple);
+  border-radius: var(--radius-md);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.summary-box {
+  background: var(--soft-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.summary-box p {
+  margin: 10px 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+/* =========================
+   SIDEBAR · ONTWERPSTUDIO
+========================= */
+
+.sidebar {
+  width: 300px;
+  min-height: 100vh;
+
+  padding: 36px 28px;
+
+  background: #ffffff;
+  color: #111111;
+
+  display: flex;
+  flex-direction: column;
+
+  border-right: 1px solid #e5e7eb;
+  box-shadow: none;
+
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+/* Logo */
+
+.logo-block {
+  width: 100%;
+  margin-bottom: 56px;
+  padding: 0;
+
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  display: block;
+}
+
+/* Navigatie */
+
+.step-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step {
+  position: relative;
+
+  width: 100%;
+  min-height: 42px;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  color: #6b7280;
+
+  text-align: left;
+
+  padding: 8px 10px 8px 20px;
+
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+
+  cursor: pointer;
+
+  transition: color 0.18s ease, font-weight 0.18s ease;
+}
+
+/* Hover */
+
+.step:hover {
+  background: transparent;
+  color: #111111;
+  transform: none;
+}
+
+/* Actieve stap */
+
+.step.active {
+  background: transparent;
+  color: #111111;
+
+  font-weight: 700;
+
+  transform: none;
+  box-shadow: none;
+}
+
+/* Gouden actief lijntje links */
+
+.step.active::before {
+  content: "";
+
+  position: absolute;
+  left: -28px;
+  top: 8px;
+  bottom: 8px;
+
+  width: 3px;
+
+  background: #c9a227;
+  border-radius: 999px;
+}
+
+/* Progress onderaan */
+
+.sidebar-progress {
+  margin-top: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px 0 0;
+
+  border-radius: 0;
+  background: transparent;
+
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.sidebar-progress-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  color: #6b7280;
+}
+
+.sidebar-progress-text strong {
+  font-size: 14px;
+  color: #111111;
+}
+
+.sidebar-progress-text span {
+  font-size: 13px;
+  color: #6b7280;
+  opacity: 1;
+}
+
+/* Oude fles-progress uitzetten */
+
+.mini-flask,
+.mini-flask::before,
+.mini-flask-fill {
+  display: none;
+}
+
+/* =========================
+   FORMULIEREN
+========================= */
+
+label,
+.select-label {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #c8d6e5;
+  border-radius: 16px;
+  background: white;
+  color: var(--text);
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  padding: 0;
+}
+
+/* =========================
+   KEUZEBLOKKEN
+========================= */
+
+.keuze-blok {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+.keuze-toggle,
+.keuze-blok > button {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #0b4778;
+  padding: 20px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.keuze-toggle::after,
+.keuze-blok > button::after {
+  content: "＋";
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.keuze-toggle.open,
+.keuze-blok > button.open,
+.keuze-toggle:hover,
+.keuze-blok > button:hover {
+  background: #ffffff;
+}
+
+.keuze-toggle.open::after,
+.keuze-blok > button.open::after {
+  content: "−";
+}
+
+.keuze-toggle:focus {
+  outline: none;
+}
+
+.keuze-toelichting {
+  padding: 0 26px;
+  margin: 14px 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+/* =========================
+   SAMENVATTING KEUZES
+========================= */
+
+.keuze-samenvatting {
+  border-top: 1px solid var(--border);
+  padding: 18px 26px 22px;
+  background: white;
+}
+
+.keuze-samenvatting p {
+  margin: 0;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.keuze-samenvatting ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keuze-samenvatting li {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================
+   PROFIELMODULES
+========================= */
+
+.profiel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 24px;
+}
+
+.profiel-card {
+  margin-top: 0;
+  background: white;
+}
+
+.module-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.module-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid #d7dee8;
+  border-radius: 14px;
+  background: white;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.module-card:hover {
+  border-color: var(--blue-mid);
+  background: #f7fbff;
+}
+
+.module-card input {
+  width: auto;
+  transform: scale(1.1);
+}
+
+.gekozen-modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.gekozen-badge {
+  background: #ffffff;
+  color: #111111;
+
+  border: 1px solid #e5e7eb;
+
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* =========================
+   CHOICE CARDS / CHIPS
+========================= */
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.choice-grid.small {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.choice-card {
+  border: 2px solid #d7e0ea;
+  background: white;
+  color: var(--text);
+  border-radius: 20px;
+  padding: 18px 20px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.choice-card:hover {
+  border-color: var(--blue-mid);
+  background: #f7fbff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(10, 117, 196, 0.12);
+}
+
+.choice-card.selected {
+  border-color: var(--purple);
+  background: linear-gradient(135deg, #f4f0ff 0%, #ede7ff 100%);
+  color: var(--purple);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(103, 80, 164, 0.18);
+}
+
+.choice-chip {
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid #d6dce5;
+  background: white;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.choice-chip.selected {
+  background: #1e88e5;
+  color: white;
+  border-color: #1e88e5;
+}
+
+/* =========================
+   DOELKAARTEN
+========================= */
+
+.doel-kaart {
+  display: block;
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.doel-kaart:hover {
+  border-color: var(--blue-mid);
+  background: #f7fbff;
+}
+
+.doel-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.doel-checkbox {
+  margin-top: 4px;
+  transform: scale(1.15);
+}
+
+.doel-titelblok {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.doel-titelblok strong {
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sterk-passend {
+  font-size: 13px;
+  color: #ca8a04;
+  font-weight: 600;
+}
+
+.doel-tekst {
+  margin-top: 10px;
+  color: #222;
+  line-height: 1.5;
+  font-weight: 400;
+  font-size: 15px;
+}
+
+/* =========================
+   DOELENBANK OUDERE KLASSEN
+========================= */
+
+.doelenbank-selector,
+.goals-list {
+  margin-top: 24px;
+}
+
+.selected-summary {
+  background: #f6f8fb;
+  border: 1px solid #e3e8ef;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 18px 0 28px;
+}
+
+.selected-summary p {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.goal-group {
+  border: 1px solid #e3e8ef;
+  border-radius: 18px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: white;
+}
+
+.goal-group-header {
+  width: 100%;
+  border: none;
+  background: #f6f8fb;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blue);
+  text-align: left;
+}
+
+.goal-group-content {
+  padding: 16px;
+}
+
+.goal-block {
+  border: 1px solid #dbe3ea;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+  background: white;
+}
+
+.selected-goal {
+  background: var(--purple-light);
+  border-color: var(--purple);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.nav-buttons {
+  max-width: 1080px;
+  margin: 32px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.btn,
+.stap-navigatie button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.btn-primary,
+.stap-navigatie button {
+  background: var(--blue);
+  color: white;
+}
+
+.btn-primary:hover,
+.stap-navigatie button:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--blue);
+  border: 1px solid #c8d6e5;
+}
+
+.btn-secondary:hover {
+  background: #f7fbff;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: #ffe2e2;
+  color: #b42318;
+}
+
+.btn-danger:hover {
+  background: #ffd0d0;
+}
+
+/* =========================
+   STAPNAVIGATIE
+========================= */
+
+.stap-navigatie {
+  width: 100%;
+  margin: 24px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: white;
+  border: 1px solid #dde5ee;
+  border-radius: 14px;
+}
+
+/* =========================
+   CONTEXT EXTRA
+========================= */
+
+.context-extra-box {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--soft-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.context-extra-box .form-group {
+  margin-bottom: 20px;
+}
+
+.context-extra-box .form-group:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================
+   DEELTAKEN
+========================= */
+
+.deeltaak-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.deeltaak-card {
+  max-width: 900px;
+}
+
+.deeltaak-card h3 {
+  font-size: 24px;
+  color: #0f2340;
+  margin-bottom: 20px;
+}
+
+.deeltaak-card p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.deeltaak-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.add-task-card {
+  max-width: 900px;
+  border: 2px dashed #c8d6e5;
+  background: var(--soft-card);
+}
+
+/* =========================
+   RUBRIC
+========================= */
+
+.rubric-table {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 12px 0 24px;
+}
+
+.rubric-row {
+  display: grid;
+  grid-template-columns: 220px repeat(4, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.rubric-goal,
+.rubric-cell {
+  background: white;
+  border: 1px solid #dbe3ea;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.rubric-goal {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.rubric-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rubric-cell:hover {
+  border-color: var(--blue-mid);
+  background: #f7fbff;
+}
+
+.rubric-cell strong {
+  font-size: 18px;
+}
+
+/* =========================
+   INTRO ANIMATIE
+========================= */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  background: #eaf4fb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.logo-animation {
+  position: relative;
+  width: 360px;
+  height: 620px;
+}
+
+.logo-flask {
+  position: absolute;
+  left: 50%;
+  top: 120px;
+  width: 325px;
+  transform: translateX(-50%);
+  opacity: 0;
+  z-index: 1;
+  animation: flaskAppear 1.4s ease forwards;
+  animation-delay: 0.3s;
+}
+
+.logo-piece,
+.logo-ball {
+  position: absolute;
+  opacity: 0;
+}
+
+.logo-piece {
+  left: 50%;
+  top: 230px;
+  z-index: 5;
+  animation: pieceBubbleFall 3.4s ease forwards;
+}
+
+.logo-ball {
+  z-index: 6;
+}
+
+.piece-green { width: 54px; animation-delay: 1s; --x: -55px; --y: 125px; --r: -12deg; }
+.piece-orange { width: 54px; animation-delay: 1.3s; --x: 52px; --y: 130px; --r: 14deg; }
+.piece-blue { width: 48px; animation-delay: 1.6s; --x: -70px; --y: 185px; --r: 10deg; }
+.piece-purple { width: 48px; animation-delay: 1.9s; --x: 65px; --y: 185px; --r: -10deg; }
+
+.piece-green2 { width: 42px; animation-delay: 2.2s; --x: -20px; --y: 170px; --r: 16deg; }
+.piece-orange2 { width: 42px; animation-delay: 2.5s; --x: 88px; --y: 155px; --r: -14deg; }
+.piece-blue2 { width: 40px; animation-delay: 2.8s; --x: -95px; --y: 150px; --r: -16deg; }
+.piece-purple2 { width: 40px; animation-delay: 3.1s; --x: 5px; --y: 110px; --r: 12deg; }
+
+.piece-green3 { width: 32px; animation-delay: 2.35s; --x: -45px; --y: 95px; --r: 22deg; }
+.piece-orange3 { width: 30px; animation-delay: 2.65s; --x: 35px; --y: 95px; --r: -20deg; }
+.piece-blue3 { width: 30px; animation-delay: 2.95s; --x: -35px; --y: 135px; --r: 18deg; }
+.piece-purple3 { width: 30px; animation-delay: 3.25s; --x: 35px; --y: 135px; --r: -18deg; }
+
+.ball-green { width: 28px; left: calc(50% - 38px); top: 275px; animation: bubbleCycle 5.5s ease-in-out infinite; animation-delay: 3.5s; }
+.ball-yellow { width: 28px; left: calc(50% + 20px); top: 255px; animation: bubbleCycle 5.8s ease-in-out infinite; animation-delay: 3.8s; }
+.ball-purple { width: 26px; left: calc(50% - 6px); top: 235px; animation: bubbleCycle 6s ease-in-out infinite; animation-delay: 4.1s; }
+.ball-green2 { width: 14px; left: calc(50% - 14px); top: 250px; animation: bubbleCycle 5.4s ease-in-out infinite; animation-delay: 4.5s; }
+.ball-yellow2 { width: 12px; left: calc(50% + 36px); top: 285px; animation: bubbleCycle 5.9s ease-in-out infinite; animation-delay: 4.9s; }
+.ball-purple2 { width: 12px; left: calc(50% - 55px); top: 300px; animation: bubbleCycle 5.7s ease-in-out infinite; animation-delay: 5.2s; }
+.ball-green3 { width: 12px; left: calc(50% + 58px); top: 295px; animation: bubbleCycle 5.6s ease-in-out infinite; animation-delay: 5.5s; }
+.ball-yellow3 { width: 10px; left: calc(50% - 75px); top: 320px; animation: bubbleCycle 5.9s ease-in-out infinite; animation-delay: 5.8s; }
+
+.intro-text {
+  position: absolute;
+  left: 50%;
+  top: 500px;
+  width: 900px;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  z-index: 20;
+  animation: textFade 2.2s ease forwards;
+  animation-delay: 7s;
+}
+
+.intro-text h1 {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.intro-text p {
+  margin: 0;
+  color: #5d6b7a;
+  font-size: 20px;
+}
+
+.skip-button {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(12px);
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 700;
+  z-index: 10000;
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+
+@keyframes flaskAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes pieceBubbleFall {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -120px) scale(0.7) rotate(0deg);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translate(calc(-50% - 10px), -30px) scale(0.9) rotate(-8deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(calc(-50% + 12px), 35px) scale(1.08) rotate(10deg);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translate(calc(-50% - 8px), 85px) scale(1.05) rotate(-6deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--x)), var(--y)) scale(1.08) rotate(var(--r));
+  }
+}
+
+@keyframes bubbleCycle {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.5);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-40px) scale(1.08);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-160px) scale(0.3);
+  }
+}
+
+@keyframes textFade {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+  }
+
+  .main {
+    padding: 32px;
+  }
+
+  .page-header h1 {
+    font-size: 40px;
+  }
+
+  .card {
+    padding: 36px;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-progress {
+    margin-top: 32px;
+  }
+
+  .nav-buttons,
+  .stap-navigatie {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rubric-row {
+    grid-template-columns: 1fr;
+  }
+
+  .checkbox-group {
+    grid-template-columns: 1fr;
+  }
+}
+.doelcluster-kaart {
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-top: 18px;
+  background: #f8fbff;
+}
+
+.doelcluster-kaart h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--blue);
+}
+
+.doelcluster-kaart details {
+  margin-top: 14px;
+}
+
+.doelcluster-kaart summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--blue);
+}
+.context-regel {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  align-items: flex-start;
+}
+
+.context-icoon {
+  font-size: 1.1rem;
+}
+
+.context-label {
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+
+.context-waarde {
+  font-size: 0.95rem;
+  color: #17324d;
+}
+
+.telling {
+  margin-bottom: 18px;
+}
+
+.doelgroep-blok {
+  margin-top: 22px;
+}
+
+.doelgroep-blok h4 {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #17324d;
+}
+
+.doel-sectie h5 {
+  margin: 18px 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #17324d;
+}
+
+.doelkaart.rustig {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  margin: 8px 0;
+  border: 1px solid #d9e3ef;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.doelkaart.rustig input {
+  margin-top: 5px;
+}
+
+.doel-inhoud {
+  flex: 1;
+}
+
+.doel-kop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.doel-titel {
+  font-weight: 500;
+  color: #17324d;
+}
+
+.doel-code {
+  margin-top: 3px;
+  font-size: 0.82rem;
+  color: #7a8796;
+}
+
+.doel-tekst {
+  margin: 8px 0 0;
+  color: #243447;
+  line-height: 1.45;
+  font-size: 0.94rem;
+}
+
+Nu:
+kleur = #627184
+→ vrij donker blauwgrijs
+
+Nieuw:
+kleur = #9ca3af
+→ veel rustiger lichtgrijs
+
+.badge {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.overige-doelen {
+  margin-top: 14px;
+}
+
+.overige-doelen summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #17324d;
+  padding: 8px 0;
+}
+
+.clusterkaart {
+  border: 1px solid #d9e3ef;
+  border-radius: 12px;
+  background: #fff;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.clusterkaart h4 {
+  margin-top: 0;
+  color: #17324d;
+}
+/* =========================
+   STAP 2 - GELIJK AAN STAP 1
+========================= */
+
+.extra-invoer {
+  padding: 0 26px 22px;
+}
+
+.extra-invoer .label {
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.tekstveld-groot {
+  width: calc(100% - 52px);
+  margin: 0 26px 18px;
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* voorkomt kleine standaardknopjes */
+.keuze-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* samenvatting stap 2 rustiger tonen */
+.keuze-samenvatting li strong {
+  margin-right: 4px;
+  color: var(--blue);
+}
+
+/* tekstvak in vraagstuk netjes binnen de kaart */
+.keuze-blok textarea {
+  display: block;
+}
+
+/* toelichting onder tekstveld iets rustiger */
+.keuze-toelichting + .tekstveld-groot {
+  margin-top: 4px;
+}
+
+/* inputvelden bij 'anders namelijk' */
+.extra-invoer input {
+  background: white;
+}
+
+/* samenvatting onderaan mag iets ruimer */
+.keuze-blok h3 + .keuze-samenvatting {
+  border-top: none;
+  padding-top: 4px;
+}
+/* =========================
+   STAP 2 - ONDERWIJSCONTEXT
+========================= */
+
+.onderwijscontext-kaart {
+  background: white;
+  padding: 28px;
+}
+
+.onderwijscontext-kaart h3 {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+/* losse onderdelen */
+
+.context-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.context-item:last-of-type {
+  border-bottom: none;
+}
+
+.context-item strong {
+  display: block;
+  margin-bottom: 6px;
+
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.context-item p {
+  margin: 0;
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* ontwerpbeschrijving */
+
+.onderwijscontext-verhaal {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.onderwijscontext-verhaal strong {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--purple);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.onderwijscontext-verhaal p {
+  margin: 0;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+/* vraagstuk tekstvak */
+
+.tekstveld-groot {
+  width: calc(100% - 52px);
+  min-height: 140px;
+  margin: 0 26px 18px;
+  resize: vertical;
+}
+
+/* extra invoervelden */
+
+.extra-invoer {
+  padding: 0 26px 22px;
+}
+
+.extra-invoer .label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* stap 2 iets rustiger */
+
+.keuze-blok .keuze-samenvatting ul {
+  margin: 0;
+}
+
+.keuze-blok .keuze-samenvatting p {
+  margin: 0;
+}
+/* =========================
+   STAP 3 VAKBIJDRAGEN
+========================= */
+
+.vakgroep-blok {
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+}
+
+.vakgroep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 22px;
+
+  cursor: pointer;
+  list-style: none;
+
+  background: #f8fbff;
+}
+
+.vakgroep-header::-webkit-details-marker {
+  display: none;
+}
+
+.vakgroep-header strong {
+  color: var(--blue);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.vakgroep-info {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.vakgroep-teller {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.vakgroep-blok[open] .vakgroep-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.bijdragen-lijst {
+  margin-top: 10px;
+}
+
+.bijdrage-regel {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.bijdrage-code {
+  color: #6b7280;
+  font-style: italic;
+}
+.doelkaart-kop {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.doelkaart-kop input {
+  margin-top: 6px;
+}
+
+.doelkaart-inhoud {
+  flex: 1;
+}
+
+.doelkaart-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.doel-tekst-kort {
+  margin-top: 6px;
+  color: #374151;
+  line-height: 1.45;
+}
+
+.badge.sterk {
+  background: #fff3cd;
+  color: #8a6d00;
+}
+
+.badge.passend {
+  background: #e8f1ff;
+  color: #004b93;
+}
+
+.badge.overig {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+.doel-details.subtiel {
+  margin-top: 8px;
+  margin-left: 36px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.doel-details.subtiel summary {
+  cursor: pointer;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+Nu:
+kleur = #627184
+→ vrij donker blauwgrijs
+
+Nieuw:
+kleur = #9ca3af
+→ veel rustiger lichtgrijs
+.verwijder-knop {
+  margin-left: auto;
+  border: none;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.verwijder-knop:hover {
+  background: #fecaca;
+}
+.quickscan-preview {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.quickscan-preview h4 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.quickscan-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 18px;
+  font-size: 0.9rem;
+}
+
+.quickscan-lijst {
+  display: grid;
+  gap: 12px;
+}
+
+.quickscan-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+.quickscan-item p {
+  margin: 0;
+}
+
+.quickscan-schaal {
+  display: flex;
+  gap: 10px;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.activiteit-groep {
+  margin-bottom: 20px;
+}
+
+.activiteit-groep h4 {
+  margin-bottom: 8px;
+  color: #064e8b;
+  font-size: 0.95rem;
+}
+.activiteit-groep {
+  margin: 18px 0 22px;
+}
+
+.activiteit-groep h4 {
+  margin: 0 0 10px;
+  color: #064e8b;
+  font-size: 0.95rem;
+}
+
+.activiteit-groep .checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.activiteit-groep .checkbox-item {
+  margin: 0;
+}
+
+.deeltaak-paneel {
+  background: #ffffff;
+  border: 1px solid #dbe7f3;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.deeltaak-paneel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.deeltaak-paneel-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #143b67;
+}
+
+.deeltaak-paneel-header p {
+  margin: 6px 0 0;
+  color: #5f6f82;
+  font-size: 0.92rem;
+}
+
+.sectie-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #315ca8;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.btn-lab {
+  border: 1px solid #cfdcf0;
+  background: #f8fbff;
+  color: #17406d;
+  border-radius: 999px;
+  padding: 10px 15px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-lab:hover {
+  background: #eef6ff;
+}
+
+.deeltaak-form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.tekstveld-rustig {
+  min-height: 110px;
+}
+
+.leerdoelen-details {
+  margin-top: 18px;
+  border-top: 1px solid #edf2f7;
+  padding-top: 14px;
+}
+
+.leerdoelen-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: #143b67;
+  font-weight: 700;
+  list-style: none;
+}
+
+.leerdoelen-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.leerdoelen-details summary strong {
+  background: #eef4ff;
+  color: #315ca8;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.leerdoelen-compactblok {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #dbe7f3;
+  border-radius: 16px;
+  background: #f8fbff;
+}
+
+.leerdoelen-compact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.leerdoelen-compact-header strong {
+  color: #143b67;
+  font-size: 0.95rem;
+}
+
+.leerdoelen-compact-header p {
+  margin: 3px 0 0;
+  color: #5f6f82;
+  font-size: 0.82rem;
+}
+
+.btn-compact {
+  border: 1px solid #cbd9ea;
+  background: #ffffff;
+  color: #17406d;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-compact:hover {
+  background: #eef6ff;
+}
+
+.leerdoelen-compactlijst {
+  display: grid;
+  gap: 6px;
+}
+
+.leerdoel-compact-rij {
+  display: grid;
+  grid-template-columns: 26px minmax(260px, 1fr) 150px 30px;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  border: 1px solid #e3edf7;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.leerdoel-volgnummer {
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.leerdoel-compact-input {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid #cbd9ea;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  background: #ffffff;
+}
+
+.leerdoel-compact-meta {
+  color: #6b7280;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leerdoel-verwijder {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #f3c5c5;
+  border-radius: 999px;
+  background: #fff5f5;
+  color: #b42318;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.leerdoel-verwijder:hover {
+  background: #ffe3e3;
+}
+/* =========================================================
+   STAP 6 · DEELTAAKLAB
+   Definitieve versie: Check-in · Startcheck · Route · Oefeningen
+========================================================= */
+
+/* Ontwerpinput bovenaan */
+
+.deeltaaklab-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.deeltaaklab-input-grid div,
+.deeltaak-lab-meta div {
+  background: #f8fbff;
+  border: 1px solid #e1edf9;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.deeltaaklab-input-grid strong,
+.deeltaak-lab-meta strong {
+  color: #111111;
+}
+
+.deeltaaklab-input-grid p,
+.deeltaak-lab-meta p {
+  margin: 5px 0 0;
+  color: #607087;
+}
+
+/* Handelingsclusters uit stap 5 */
+
+.cluster-bouwstenen-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.cluster-bouwsteen-kaart {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 0;
+  padding: 14px 0;
+}
+
+.cluster-bouwsteen-header h4 {
+  color: #607087;
+  font-size: 1.05rem;
+}
+
+.cluster-bouwsteen-header p {
+  margin: 5px 0 0;
+  color: #607087;
+  font-size: 0.9rem;
+}
+
+.cluster-bouwsteen-deel {
+  margin-top: 14px;
+}
+
+.cluster-bouwsteen-deel > strong {
+  display: block;
+  color: #111111;
+  margin-bottom: 7px;
+}
+
+.chip-rij {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.vak-chip,
+.check-chip {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.vak-chip {
+  background: #f0f6ff;
+  color: #111111;
+  border: 1px solid #d4e6fb;
+}
+
+.check-chip {
+  background: #f7f1ff;
+  color: #5a3496;
+  border: 1px solid #e3d4ff;
+}
+
+/* Deeltaakvoorstellen */
+
+.deeltaakvoorstellen-grid,
+.mijn-deeltaken-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.deeltaakvoorstel-kaart,
+.mijn-deeltaak-kaart {
+  background: #ffffff;
+  border: 1px solid #d9e5f2;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.deeltaakvoorstel-kaart h4,
+.mijn-deeltaak-kaart strong {
+  color: #111111;
+}
+
+.deeltaakvoorstel-kaart p,
+.mijn-deeltaak-kaart small {
+  color: #607087;
+  line-height: 1.4;
+}
+
+.deeltaakvoorstel-meta {
+  display: grid;
+  gap: 3px;
+  margin: 10px 0;
+  padding: 10px;
+  background: #f8fbff;
+  border: 1px solid #e1edf9;
+  border-radius: 12px;
+}
+
+.deeltaakvoorstel-meta strong {
+  color: #111111;;
+  font-size: 0.86rem;
+}
+
+.deeltaakvoorstel-meta span {
+  color: #41546b;
+}
+
+/* Mijn deeltaken */
+
+.mijn-deeltaak-kaart {
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.mijn-deeltaak-kaart:hover {
+  background: #f7fbff;
+  transform: translateY(-2px);
+}
+
+.mijn-deeltaak-kaart.actief {
+  background: #eefaf3;
+  border-color: #bfe5cc;
+}
+
+.mijn-deeltaak-kaart span {
+  display: block;
+  color: #5a3496;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.mijn-deeltaak-kaart strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Geopende deeltaak */
+
+.actieve-deeltaak {
+  margin-top: 24px;
+}
+
+.deeltaak-form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.deeltaak-lab-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+/* Zorg dat tekstvelden in Stap 6 niet te smal worden door oudere .tekstveld-groot-regels */
+
+.actieve-deeltaak .tekstveld-groot,
+.checkin-deeltaak-blok .tekstveld-groot,
+.oefening-kaart .tekstveld-groot,
+.instapvraag-kaart .tekstveld-groot,
+.begrip-kaart .tekstveld-groot,
+.leeskaart .tekstveld-groot {
+  width: 100%;
+  margin: 0;
+  min-height: 100px;
+}
+
+/* Check-in */
+
+.checkin-deeltaak-blok {
+  background: #ffffff;
+  border: 1px solid #d9e5f2;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 18px 0;
+}
+
+.checkin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.checkin-header h3 {
+  margin: 0;
+  color: #111111;
+}
+
+.checkin-header p {
+  margin: 5px 0 0;
+  color: #607087;
+}
+
+.checkin-tabel-wrapper {
+  overflow-x: auto;
+}
+
+.checkin-leerlingtabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.checkin-leerlingtabel th {
+  text-align: left;
+  background: #f0f6ff;
+  color: #111111;
+  padding: 10px;
+  border-bottom: 1px solid #d9e5f2;
+}
+
+.checkin-leerlingtabel td {
+  padding: 10px;
+  border-bottom: 1px solid #e1edf9;
+  vertical-align: top;
+}
+
+.checkin-leerlingtabel th:nth-child(2),
+.checkin-leerlingtabel th:nth-child(3),
+.checkin-leerlingtabel th:nth-child(4),
+.checkin-leerlingtabel td:nth-child(2),
+.checkin-leerlingtabel td:nth-child(3),
+.checkin-leerlingtabel td:nth-child(4) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Startcheck */
+
+.instapvragen-blok {
+  display: grid;
+  gap: 12px;
+}
+
+.instapvraag-kaart,
+.begrip-kaart,
+.leeskaart {
+  background: #f8fbff;
+  border: 1px solid #e1edf9;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.instapvraag-kop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.instapvraag-kop strong {
+  color: #5a3496;
+}
+
+/* Mijn route */
+
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* Oefeningen */
+
+.oefeningen-paneel {
+  margin-top: 18px;
+}
+
+.oefeningen-lijst {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.lege-oefeningen {
+  background: #f8fbff;
+  border: 1px dashed #b8cbe0;
+  border-radius: 14px;
+  padding: 16px;
+  color: #607087;
+}
+
+.oefening-kaart {
+  background: #ffffff;
+  border: 1px solid #d9e5f2;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.oefening-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.oefening-header h4 {
+  margin: 0;
+  color: #111111;
+}
+
+.oefening-onderdeel {
+  margin: 16px 0;
+}
+
+.oefening-onderdeel > strong,
+.oefening-header > strong {
+  display: block;
+  color: #111111;
+}
+
+/* Ik-kan-zinnen koppelen aan oefeningen */
+
+.onderdeel-checkbox-grid {
+  display: grid;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.onderdeel-checkbox {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 8px;
+  align-items: start;
+  background: #f8fbff;
+  border: 1px solid #e1edf9;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.onderdeel-checkbox.actief {
+  background: #eefaf3;
+  border-color: #bfe5cc;
+}
+
+.onderdeel-checkbox input {
+  margin-top: 3px;
+}
+
+.onderdeel-checkbox span {
+  display: grid;
+  gap: 3px;
+  color: #41546b;
+  line-height: 1.35;
+}
+
+.onderdeel-checkbox strong {
+  color: #111111;
+  font-size: 0.85rem;
+}
+
+/* Begrippen, leeskaarten en invulvragen */
+
+.begrip-kaart,
+.leeskaart {
+  margin-top: 12px;
+}
+
+.invulvraag-rij {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+/* Kleine verwijderknop */
+
+.verwijder-compact {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: #fff0f0;
+  color: #b30000;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.verwijder-compact:hover {
+  background: #ffdada;
+}
+
+/* Controle leerdoelen */
+
+.alignment-doel {
+  background: #f8fbff;
+  border: 1px solid #e1edf9;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.alignment-doel strong {
+  color: #111111;
+}
+
+.alignment-doel p {
+  margin: 5px 0 0;
+  color: #41546b;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .deeltaaklab-input-grid,
+  .deeltaak-lab-meta,
+  .route-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkin-header,
+  .oefening-header,
+  .instapvraag-kop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .invulvraag-rij {
+    grid-template-columns: 1fr;
+  }
+}
+.deeltaak-open-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.deeltaak-open-header h3 {
+  margin-bottom: 0;
+}
+/* Check-in: Ik-kan-zinnen beter leesbaar */
+
+.checkin-leerlingtabel {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.checkin-leerlingtabel th:first-child,
+.checkin-leerlingtabel td:first-child {
+  width: 62%;
+}
+
+.checkin-leerlingtabel th:nth-child(2),
+.checkin-leerlingtabel th:nth-child(3),
+.checkin-leerlingtabel th:nth-child(4),
+.checkin-leerlingtabel td:nth-child(2),
+.checkin-leerlingtabel td:nth-child(3),
+.checkin-leerlingtabel td:nth-child(4) {
+  width: 11%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.checkin-leerlingtabel th:last-child,
+.checkin-leerlingtabel td:last-child {
+  width: 42px;
+  text-align: center;
+}
+
+.ikkan-tekstveld {
+  width: 100%;
+  min-height: 70px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #c8d6e5;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #102033;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  resize: vertical;
+  overflow-y: hidden;
+}
+
+.ikkan-tekstveld:focus {
+  outline: none;
+  border-color: var(--blue-mid);
+  box-shadow: 0 0 0 3px rgba(10, 117, 196, 0.12);
+}
+/* Stap 6 · Mijn route onder elkaar */
+
+.route-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.route-grid .form-label {
+  margin: 0;
+}
+
+.route-grid .tekstveld-groot {
+  width: 100%;
+  margin: 0;
+  min-height: 120px;
+  height: auto;
+  overflow-y: hidden;
+  resize: vertical;
+  line-height: 1.45;
+  padding: 14px 16px;
+}
+/* Stap 6 · Mijn route als compacte kaarten */
+
+.route-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.route-kaart {
+  border: 1px solid #c8d6e5;
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.route-kop {
+  padding: 10px 14px 6px;
+  color: #111111;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.route-tekstveld {
+  width: 100%;
+  margin: 0;
+  min-height: 72px;
+  height: 72px;
+  border: none;
+  border-radius: 0;
+  padding: 4px 14px 12px;
+  resize: vertical;
+  overflow-y: hidden;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.route-tekstveld:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.route-kaart:focus-within {
+  border-color: var(--blue-mid);
+  box-shadow: 0 0 0 3px rgba(10, 117, 196, 0.12);
+}
+/* Stap 6 · Voorgestelde deeltaken onder elkaar en compacter */
+
+.deeltaakvoorstellen-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.deeltaakvoorstel-kaart {
+  width: 100%;
+  padding: 16px;
+}
+
+.deeltaakvoorstel-kaart h4 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.deeltaakvoorstel-kaart p {
+  margin: 6px 0 10px;
+}
+
+.deeltaakvoorstel-meta {
+  margin: 8px 0;
+}
+/* Stap 6 · Handelingsclusters meer lucht geven */
+
+.clusters-overzicht-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px 14px;
+}
+
+.clusters-overzicht-summary h3 {
+  margin: 0 0 8px;
+  color: #6b4bb3;
+}
+
+.clusters-overzicht-summary p {
+  margin: 0;
+  color: #607087;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.clusters-uitleg {
+  margin: 6px 22px 18px;
+  line-height: 1.6;
+  color: #223247;
+}
+
+.clusters-compactlijst {
+  display: grid;
+  gap: 10px;
+  padding: 0 22px 22px;
+}
+
+.cluster-compactregel span {
+  display: block;
+  color: #6b7280;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.cluster-compactregel strong {
+  color: #111111 !important;
+}
+color: #111111;
+.cluster-compactregel span {
+  display: block;
+  color: #6b7280;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: left;
+}
+/* =========================================================
+   STAP 5 · Leerdoelen compact en goed leesbaar
+========================================================= */
+
+/* De geopende clusterkaart mag niet uitrekken in rare kolommen */
+.clusterkaart.deeltaak-kaart {
+  background: #ffffff;
+  border: 1px solid #d4e3f3;
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.clusterkaart.deeltaak-kaart > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.clusterkaart.deeltaak-kaart > summary::-webkit-details-marker {
+  display: none;
+}
+
+.clusterkaart.deeltaak-kaart > summary strong {
+  color: #111111;
+  margin-right: 8px;
+}
+
+.clusterkaart.deeltaak-kaart > summary span {
+  color: #41546b;
+  font-size: 0.92rem;
+}
+
+/* Binnenkant van een handelingscluster */
+.cluster-doelen {
+  padding: 14px 16px 18px;
+  background: #f8fbff;
+  border-top: 1px solid #e1edf9;
+}
+
+.cluster-doelkaart {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.cluster-tekst {
+  display: grid;
+  gap: 14px;
+}
+
+/* De leerdoelen per vak overzichtelijk */
+.leerdoelen-compactblok {
+  background: #ffffff;
+  border: 1px solid #d9e5f2;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.leerdoelen-compact-header {
+  margin-bottom: 12px;
+}
+
+.leerdoelen-compact-header strong {
+  color: #111111;
+}
+
+.leerdoelen-compact-header p {
+  margin: 3px 0 0;
+  color: #607087;
+  font-size: 0.9rem;
+}
+
+.leerdoelen-compactlijst {
+  display: grid;
+  gap: 12px;
+}
+
+/* Elke leerdoelkaart */
+.leerdoel-compact-rij {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  background: #f8fbff;
+  border: 1px solid #e1edf9;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.leerdoel-stapel {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.leerdoel-compact-meta {
+  display: inline-flex;
+  width: fit-content;
+  background: #f0f6ff;
+  color: #111111;
+  border: 1px solid #d4e6fb;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Labels en tekstvelden in Stap 5 forceren naar volledige breedte */
+.leerdoel-compact-rij .form-label,
+.cluster-tekst .form-label {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  color: #111111;
+  font-weight: 700;
+}
+
+/* Dit lost jouw probleem met de smalle textarea op */
+.leerdoel-compact-rij .tekstveld-groot,
+.leerdoel-compact-rij .tekstveld-rustig,
+.cluster-tekst .tekstveld-groot,
+.cluster-tekst .form-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #c8d6e5;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #102033;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* Hoogtes normaal maken */
+.leerdoel-compact-rij .tekstveld-groot,
+.leerdoel-compact-rij .tekstveld-rustig {
+  min-height: 84px;
+  height: auto;
+  overflow-y: hidden;
+  resize: vertical;
+}
+
+/* Officieel leerdoel mag iets rustiger/compacter */
+.leerdoel-compact-rij .tekstveld-rustig {
+  background: #fdfefe;
+  color: #41546b;
+}
+
+/* Selectveld check-in niet als klein vierkant tonen */
+.leerdoel-compact-rij select.form-input {
+  width: 100%;
+  min-height: 44px;
+  appearance: auto;
+}
+
+/* Verwijderknop rechtsboven rustig */
+.leerdoel-verwijder {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: #fff0f0;
+  color: #b30000;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.leerdoel-verwijder:hover {
+  background: #ffdada;
+}
+
+/* Op smallere schermen alles onder elkaar */
+@media (max-width: 800px) {
+  .leerdoel-compact-rij {
+    grid-template-columns: 1fr;
+  }
+
+  .leerdoel-verwijder {
+    justify-self: end;
+  }
+
+  .clusterkaart.deeltaak-kaart > summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* Stap 6 · Handelingsclusters loskoppelen uit deeltaak */
+
+.cluster-chip-lijst {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cluster-chip-verwijderbaar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0f6ff;
+  color: #111111;
+  border: 1px solid #d4e6fb;
+  border-radius: 999px;
+  padding: 6px 8px 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cluster-chip-verwijderbaar button {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 999px;
+  background: #fff0f0;
+  color: #b30000;
+  cursor: pointer;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cluster-chip-verwijderbaar button:hover {
+  background: #ffdada;
+}
+.stap-kop-met-actie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-klein {
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+/* Stap 6 · Layout kaart Handelingsclusters uit stap 5 */
+
+.clusters-overzicht-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+  padding: 24px 26px 12px;
+}
+
+.clusters-overzicht-summary h3 {
+  margin: 0 0 10px;
+}
+
+.clusters-overzicht-summary p {
+  margin: 0;
+  max-width: 520px;
+  color: #607087;
+  line-height: 1.5;
+}
+
+.clusters-acties {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  justify-self: end;
+  width: 100%;
+  max-width: 360px;
+  padding: 12px 14px;
+  border: 1px solid #d7e6f5;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.cluster-toggle-tekst {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0;
+  min-height: auto;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  color: #111111;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.terug-naar-stap5-hint {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.terug-naar-stap5-hint span {
+  color: #41546b;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.terug-naar-stap5-hint .btn-klein {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  padding: 0 !important;
+  min-height: auto !important;
+
+  color: #111111 !important;
+
+  border-radius: 0 !important;
+
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+}
+.terug-naar-stap5-hint .btn-klein:hover {
+  background: transparent !important;
+  color: #111111 !important;
+  border: none !important;
+  transform: none !important;
+}
+.clusters-uitleg {
+  margin: 6px 26px 18px;
+  max-width: 900px;
+  line-height: 1.6;
+}
+
+/* Als het overzicht open is */
+.clusters-inklapbaar[open] .cluster-toggle-tekst {
+  background: transparent;
+  border: none;
+  color: #111111;
+  font-size: 0;
+}
+
+.clusters-inklapbaar[open] .cluster-toggle-tekst::before {
+  content: "− Verberg overzicht";
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .clusters-overzicht-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .clusters-acties {
+    justify-self: stretch;
+    max-width: none;
+  }
+}
+.voorgestelde-deeltaken-tabs-blok {
+  background: #ffffff;
+}
+
+.voorgestelde-deeltaken-kop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.voorstel-tabs {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.voorstel-tab {
+  min-width: 220px;
+  text-align: left;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.voorstel-tab span {
+  display: block;
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.voorstel-tab strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #111111;
+  margin-bottom: 0.35rem;
+}
+
+.voorstel-tab small {
+  display: block;
+  font-size: 0.78rem;
+  color: #6b7280;
+  line-height: 1.35;
+}
+
+.voorstel-tab.actief {
+  border-color: #2f7d5c;
+  background: #ffffff;
+  box-shadow: inset 0 -3px 0 #2f7d5c;
+}
+
+.voorstel-tab.actief span,
+.voorstel-tab.actief strong {
+  color: #2f7d5c;
+}
+
+.voorstel-detailkaart {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 1.25rem;
+}
+
+.voorstel-detailkop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.voorstel-detailkop h4 {
+  margin: 0 0 0.4rem;
+  color: #111111;
+}
+
+.voorstel-detailkop p {
+  margin: 0;
+  color: #4b5563;
+}
+
+.voorstel-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.voorstel-meta-grid div,
+.voorstel-leerlinguitleg {
+  background: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 14px;
+  padding: 0.85rem;
+}
+
+.voorstel-meta-grid strong,
+.voorstel-leerlinguitleg strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #111111;
+}
+
+.voorstel-meta-grid p,
+.voorstel-leerlinguitleg p {
+  margin: 0;
+  color: #4b5563;
+}
+
+.voorstel-leerlinguitleg {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 800px) {
+  .voorgestelde-deeltaken-kop,
+  .voorstel-detailkop {
+    flex-direction: column;
+  }
+
+  .voorstel-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .voorstel-tab {
+    min-width: 190px;
+  }
+}
+.deeltaak-ontwerpblok {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #dbe5f0;
+  border-radius: 24px;
+  padding: 1.75rem;
+}
+
+.deeltaak-ontwerp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.deeltaak-ontwerp-header h3 {
+  margin: 0.45rem 0 0.35rem;
+  color: #111111;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.sectie-label {
+  display: inline-flex;
+  align-items: center;
+  background: #eef7f1;
+  color: #2f7d5c;
+  border: 1px solid #cfe8d8;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.deeltaak-ontwerp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #edf1f5;
+}
+
+
+
+.deeltaak-ontwerp-titelblok .sectie-label {
+  display: inline-flex;
+  width: auto;
+  max-width: max-content;
+  white-space: nowrap;
+  margin: 0 0 0.75rem 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: #eef7f1;
+  border: 1px solid #cfe8d8;
+  color: #2f7d5c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.deeltaak-ontwerp-titel {
+  display: block;
+  margin: 0 0 0.4rem 0;
+  padding: 0;
+  background: transparent;
+  color: #111111;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+.deeltaak-ontwerp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.deeltaak-ontwerp-titelblok {
+  flex: 1;
+  min-width: 0;
+}
+
+.sectie-label {
+  display: inline-flex;
+  width: fit-content;
+  white-space: nowrap;
+  margin-bottom: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: #eef7f1;
+  border: 1px solid #cfe8d8;
+  color: #2f7d5c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.deeltaak-titel-los {
+  display: block;
+  margin: 0 0 0.5rem 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #111111;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.deeltaak-ontwerp-header .matchtekst {
+  margin: 0;
+}
+/* Staplabel 3 paars maken */
+.deeltaak-staplabel,
+.deeltaak-ontwerp-titelblok .sectie-label,
+.sectie-label {
+  background: #efe7ff !important;
+  border: 1px solid #dfd0ff !important;
+  color: #6b4bb3 !important;
+}
+
+/* Titel van de deeltaak niet als paarse pil */
+.deeltaak-titel-groot,
+.deeltaak-titel-los,
+.deeltaak-ontwerp-titel {
+  background: transparent !important;
+  border: 0 !important;
+  color: #111111 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+.deeltaak-ontwerp-header-clean {
+  display: block;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.deeltaak-ontwerp-topregel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.deeltaak-stapkop-paars {
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  color: #111827;
+
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.deeltaak-ontwerp-uitleg {
+  margin: 0;
+  color: #1f2937;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.deeltaak-ontwerp-tabs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.deeltaak-ontwerp-tab {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #dbe5f0;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.deeltaak-ontwerp-tab.actief {
+  background: #eef7f1;
+  border-color: #2f7d5c;
+  color: #2f7d5c;
+}
+
+.deeltaak-ontwerp-paneel {
+  background: #ffffff;
+  border-radius: 18px;
+}
+
+.deeltaak-ontwerp-paneel .summary-box {
+  margin-top: 0;
+}
+/* =========================
+   LEERTAAKLAB · RUSTIGE CHATGPT-STIJL
+   Plak onderaan je CSS
+========================= */
+
+:root {
+  --blue-dark: #0b4778;
+  --blue: #0b4778;
+
+  --purple: #6b4bb3;
+  --purple-light: #f4efff;
+
+  --green: #2f7d5c;
+  --green-light: #eef7f1;
+
+  --gold: #f5a623;
+
+  --bg: #ffffff;
+  --card: #ffffff;
+  --soft-card: #fafafa;
+
+  --text: #111827;
+  --text-soft: #6b7280;
+  --border: #e5e7eb;
+
+  --shadow-soft: none;
+}
+
+/* basis rustiger */
+body {
+  background: #ffffff;
+  color: var(--text);
+}
+
+/* werkgebied leger */
+.main {
+  padding: 56px 72px;
+  background: #ffffff;
+}
+
+/* grote witte kaart minder als blok */
+.card {
+  max-width: 980px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* sidebar rustiger */
+.sidebar {
+  width: 280px;
+  background: #ffffff;
+  color: var(--text);
+  border-right: 1px solid var(--border);
+  box-shadow: none;
+  padding: 32px 20px;
+}
+
+/* logo niet op groot blauw vlak */
+.logo-block {
+  margin-bottom: 44px;
+  padding: 0;
+}
+
+.logo {
+  max-width: 220px;
+}
+
+/* stappen als rustige lijst */
+.step-menu {
+  gap: 4px;
+}
+
+.step {
+  background: transparent;
+  color: #374151;
+  border-radius: 0;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  border-left: 3px solid transparent;
+}
+
+.step:hover {
+  background: #fafafa;
+  transform: none;
+}
+
+.step.active {
+  background: transparent;
+  color: var(--purple);
+  border-left-color: var(--purple);
+  box-shadow: none;
+  transform: none;
+}
+
+/* koppen minder groot */
+.page-header h1,
+.form-block h2 {
+  color: var(--text);
+  font-size: 34px;
+  font-weight: 750;
+}
+
+/* stapkop paars maar subtiel */
+.form-block h2 {
+  color: var(--purple);
+}
+
+/* kaarten vlakker */
+.summary-box,
+.keuze-blok,
+.deeltaak-ontwerpblok,
+.checkin-deeltaak-blok,
+.oefening-kaart,
+.deeltaakvoorstel-kaart,
+.mijn-deeltaak-kaart {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+/* paarse pillen rustiger of weg */
+.form-block h3,
+.summary-box h3 {
+  background: transparent;
+  color: var(--purple);
+  padding: 0;
+  border-radius: 0;
+}
+
+/* tabs naast elkaar, niet als knoppen */
+.deeltaak-ontwerp-tabs {
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.deeltaak-ontwerp-tab {
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 0 0 0.75rem;
+  color: #6b7280;
+}
+
+.deeltaak-ontwerp-tab.actief {
+  background: transparent;
+  color: var(--green);
+  border-bottom: 2px solid var(--green);
+}
+
+/* knoppen rustiger */
+.btn-primary,
+.stap-navigatie button {
+  background: var(--text);
+  color: white;
+  border-radius: 10px;
+}
+
+.btn-secondary,
+.btn-lab,
+.btn-compact {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+/* goud alleen klein accent */
+.goud-accent {
+  color: var(--gold);
+}
+/* LeertaakLab · alle hoofdtekst zwart */
+
+.page-header h1,
+.form-block h2,
+.form-block h3,
+.summary-box h2,
+.summary-box h3,
+.keuze-toggle,
+.keuze-blok > button,
+label,
+.select-label {
+  color: #111111 !important;
+}
+
+/* actieve stap links mag wel paars blijven als navigatie-accent */
+.step.active {
+  color: #6b4bb3 !important;
+  border-left-color: #6b4bb3;
+}
+
+/* subtiele koppen niet meer blauw */
+.keuze-samenvatting li strong,
+.context-item strong,
+.doel-titelblok strong {
+  color: #111111 !important;
+}
+/* =========================
+   SIDEBAR · DEFINITIEVE OVERRIDE
+   Helemaal onderaan App.css plaatsen
+========================= */
+
+.sidebar {
+  width: 300px !important;
+  min-height: 100vh !important;
+  padding: 36px 28px !important;
+
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #111111 !important;
+
+  border-right: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  position: sticky !important;
+  top: 0 !important;
+  overflow: hidden !important;
+}
+
+.logo-block {
+  width: 100% !important;
+  margin-bottom: 56px !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.oefening-veld .matchtekst {
+  margin-top: 4px !important;
+  color: #9ca3af !important;
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Navigatie: oude én mogelijke nieuwe classnames */
+
+.step-menu,
+.stap-menu {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.step,
+.stap-menu-item {
+  position: relative !important;
+
+  width: 100% !important;
+  min-height: 42px !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  background: transparent !important;
+  background-image: none !important;
+  color: #6b7280 !important;
+
+  text-align: left !important;
+
+  padding: 8px 10px 8px 20px !important;
+
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+
+  box-shadow: none !important;
+  transform: none !important;
+
+  cursor: pointer !important;
+}
+
+.step:hover,
+.stap-menu-item:hover {
+  background: transparent !important;
+  background-image: none !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.step.active,
+.step.actief,
+.stap-menu-item.active,
+.stap-menu-item.actief {
+  background: transparent !important;
+  background-image: none !important;
+  color: #111111 !important;
+
+  font-weight: 700 !important;
+
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Gouden lijn links bij actieve stap */
+
+.step.active::before,
+.step.actief::before,
+.stap-menu-item.active::before,
+.stap-menu-item.actief::before {
+  content: "" !important;
+
+  position: absolute !important;
+  left: -28px !important;
+  top: 8px !important;
+  bottom: 8px !important;
+
+  width: 3px !important;
+
+  background: #c9a227 !important;
+  border-radius: 999px !important;
+}
+
+/* Oude progress / fles uitzetten */
+
+.sidebar-progress,
+.mini-flask,
+.mini-flask::before,
+.mini-flask-fill {
+  display: none !important;
+}
+/* =========================
+   SIDEBAR · STAPNAVIGATIE MET ICONEN
+========================= */
+
+.stap-menu {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.stap-menu-item {
+  position: relative !important;
+
+  width: 100% !important;
+  min-height: 42px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+
+  padding: 8px 10px 8px 18px !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  background: transparent !important;
+  background-image: none !important;
+
+  color: #6b7280 !important;
+
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+
+  box-shadow: none !important;
+  transform: none !important;
+
+  cursor: pointer !important;
+}
+
+.stap-menu-item:hover {
+  background: transparent !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Actieve stap */
+
+.stap-menu-item.actief {
+  color: #111111 !important;
+  font-weight: 700 !important;
+}
+
+/* Actief lijntje links */
+
+.stap-menu-actief-lijn {
+  position: absolute !important;
+
+  left: -28px !important;
+  top: 8px !important;
+  bottom: 8px !important;
+
+  width: 3px !important;
+
+  background: transparent !important;
+  border-radius: 999px !important;
+}
+
+.stap-menu-item.actief .stap-menu-actief-lijn {
+  background: #c9a227 !important;
+}
+
+/* Iconen */
+
+.stap-menu-icoon {
+  width: 15px !important;
+  height: 15px !important;
+  max-width: 15px !important;
+
+  flex: 0 0 15px !important;
+
+  display: inline-block !important;
+  object-fit: contain !important;
+
+  opacity: 0.35 !important;
+}
+
+.stap-menu-item.actief .stap-menu-icoon {
+  opacity: 1 !important;
+}
+
+/* Tekst */
+
+.stap-menu-tekst {
+  line-height: 1.35 !important;
+}
+.sidebar-step-counter {
+  margin-top: 32px !important;
+
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #9ca3af !important;
+
+  letter-spacing: 0 !important;
+}
+/* =========================
+   VORIGE / VOLGENDE KNOPPEN
+========================= */
+
+.stap-navigatie {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+
+  margin-top: 48px !important;
+  padding: 24px 0 0 !important;
+
+  border-top: 1px solid #e5e7eb !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.stap-navigatie button {
+  background: #ffffff !important;
+  color: #111111 !important;
+
+  border: 1px solid #c9a227 !important;
+  border-radius: 10px !important;
+
+  padding: 10px 16px !important;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.stap-navigatie button:hover {
+  background: rgba(201, 162, 39, 0.08) !important;
+  border-color: #c9a227 !important;
+  color: #111111 !important;
+}
+/* =========================
+   VORIGE / VOLGENDE · GEEN KADER
+========================= */
+
+.stap-navigatie {
+  margin-top: 48px !important;
+  padding: 24px 0 0 !important;
+
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Knoppen zelf rustig houden */
+
+.stap-navigatie button {
+  background: #ffffff !important;
+  color: #111111 !important;
+
+  border: 1px solid #c9a227 !important;
+  border-radius: 10px !important;
+
+  padding: 10px 16px !important;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  box-shadow: none !important;
+}
+
+.stap-navigatie button:hover {
+  background: rgba(201, 162, 39, 0.08) !important;
+  border-color: #c9a227 !important;
+}
+/* =========================
+   GEDEELDE STAPSTIJL · ONTWERPSTUDIO
+   Voor alle stappen
+========================= */
+
+.main .form-block,
+.main .stap1,
+.main .stap2,
+.main .stap3,
+.main .stap4,
+.main .stap5,
+.main .stap6,
+.main .stap7,
+.main .stap8 {
+  color: #111111 !important;
+}
+
+/* Titels algemeen */
+
+.main .stap-titel,
+.main .form-block h1,
+.main .form-block h2 {
+  color: #111111 !important;
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 !important;
+}
+
+/* Titelrij met icoon */
+
+.main .stap-kop {
+  margin-bottom: 2rem !important;
+}
+
+.main .stap-titel-rij {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.85rem !important;
+}
+
+.main .stap-icoon-img {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  flex: 0 0 20px !important;
+  display: inline-block !important;
+  object-fit: contain !important;
+}
+
+/* Intro */
+
+.main .step-intro {
+  color: #4b5563 !important;
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  max-width: 800px !important;
+  margin: 1.5rem 0 2rem 0 !important;
+}
+
+/* Paars neutraliseren */
+
+.main h1,
+.main h2,
+.main h3,
+.main h4,
+.main .summary-box h1,
+.main .summary-box h2,
+.main .summary-box h3,
+.main .summary-box h4 {
+  color: #111111 !important;
+}
+
+/* Kaartloze blokken */
+
+.main .summary-box,
+.main .card,
+.main .keuze-blok {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  border-top: 1px solid #e5e7eb !important;
+
+  margin: 0 !important;
+  padding: 1.1rem 0 !important;
+
+  overflow: visible !important;
+}
+
+.main .summary-box:last-of-type,
+.main .card:last-of-type,
+.main .keuze-blok:last-of-type {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Uitklapknoppen */
+
+.main .keuze-toggle,
+.main .keuze-blok > button,
+.main .summary-box > button {
+  width: 100% !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  padding: 0 !important;
+
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+
+  color: #111111 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+
+  cursor: pointer !important;
+}
+
+.main .keuze-toggle:hover,
+.main .keuze-blok > button:hover,
+.main .summary-box > button:hover {
+  background: transparent !important;
+}
+
+/* Plus/min */
+
+.main .keuze-toggle::after,
+.main .keuze-blok > button::after,
+.main .summary-box > button::after {
+  content: "+" !important;
+  color: #6b7280 !important;
+  font-size: 1.25rem !important;
+  font-weight: 400 !important;
+}
+
+.main .keuze-toggle.open::after,
+.main .keuze-blok > button.open::after,
+.main .summary-box > button.open::after {
+  content: "−" !important;
+}
+
+/* Samenvatting */
+
+.main .keuze-samenvatting {
+  padding: 0.65rem 0 0 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.main .keuze-samenvatting p {
+  margin: 0 !important;
+  color: #6b7280 !important;
+  font-size: 0.9rem !important;
+}
+
+/* Gekozen items als [label] */
+
+.main .keuze-samenvatting ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+
+  margin: 0.35rem 0 0 0 !important;
+  padding: 0 !important;
+
+  list-style: none !important;
+}
+
+.main .keuze-samenvatting li {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+
+  padding: 0 !important;
+
+  color: #111111 !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+
+  box-shadow: none !important;
+}
+
+.main .keuze-samenvatting li::before {
+  content: "[" !important;
+  color: #9ca3af !important;
+}
+
+.main .keuze-samenvatting li::after {
+  content: "]" !important;
+  color: #9ca3af !important;
+}
+
+/* Checkboxen */
+
+.main .checkbox-group {
+  padding: 0.4rem 0 0.9rem 0 !important;
+  display: grid !important;
+  gap: 0.45rem !important;
+}
+
+.main .checkbox-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+
+  color: #111111 !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+}
+
+.main .checkbox-item input[type="checkbox"] {
+  width: 15px !important;
+  height: 15px !important;
+  margin: 0 !important;
+  accent-color: #c9a227 !important;
+}
+
+/* Velden */
+
+.main input,
+.main textarea,
+.main select {
+  background: #ffffff !important;
+  color: #111111 !important;
+
+  border: 1px solid #e5e7eb !important;
+  border-radius: 10px !important;
+
+  box-shadow: none !important;
+}
+
+.main input:focus,
+.main textarea:focus,
+.main select:focus {
+  outline: none !important;
+  border-color: #c9a227 !important;
+}
+/* =====================================
+   ONTWERPINPUT · COMPACTE SAMENVATTING
+===================================== */
+
+.ontwerpinput-blok {
+  margin: 2rem 0 2.5rem 0 !important;
+  padding: 1.25rem 0 !important;
+
+  background: transparent !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.ontwerpinput-blok h3 {
+  margin: 0 0 1rem 0 !important;
+
+  color: #111111 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+.ontwerpinput-regel {
+  display: grid !important;
+  grid-template-columns: 130px 1fr !important;
+  gap: 1rem !important;
+
+  padding: 0.55rem 0 !important;
+
+  border-top: 1px solid #f3f4f6 !important;
+}
+
+.ontwerpinput-regel:first-of-type {
+  border-top: none !important;
+}
+
+.ontwerpinput-label {
+  color: #6b7280 !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+}
+
+.ontwerpinput-waarde {
+  color: #111111 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+}
+
+.ontwerpinput-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+}
+
+.ontwerpinput-tags span {
+  color: #111111 !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+}
+
+.ontwerpinput-tags span::before {
+  content: "[" !important;
+  color: #9ca3af !important;
+}
+
+.ontwerpinput-tags span::after {
+  content: "]" !important;
+  color: #9ca3af !important;
+}
+/* =========================
+   DEELTAAKEDITOR · TABS RUSTIG
+========================= */
+
+.deeltaak-ontwerp-tabs {
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.deeltaak-ontwerp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  background: transparent !important;
+  color: #111827 !important;
+
+  border: none !important;
+  border-bottom: 3px solid transparent !important;
+  border-radius: 0 !important;
+
+  padding: 0.75rem 0 !important;
+
+  font-size: 0.98rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+.deeltaak-ontwerp-tab img {
+  width: 17px !important;
+  height: 17px !important;
+  margin-right: 0.35rem;
+  opacity: 0.7;
+}
+
+.deeltaak-ontwerp-tab.actief {
+  background: transparent !important;
+  color: #111827 !important;
+  border-bottom: 3px solid #c9a227 !important;
+}
+
+.deeltaak-ontwerp-tab.actief img {
+  opacity: 1;
+}
+/* =========================
+   DEELTAAK SLUITEN
+========================= */
+
+.deeltaak-ontwerp-topregel .btn-klein {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  color: #6b7280 !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border-radius: 0 !important;
+
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.deeltaak-ontwerp-topregel .btn-klein:hover {
+  background: transparent !important;
+  color: #111827 !important;
+  transform: none !important;
+}
+/* STAP 6 · ZELFANALYSE BLAUW DEFINITIEF WEG */
+
+.main .stap6 .checkin-deeltaak-blok,
+.main .stap6 .checkin-tabel-wrapper,
+.main .stap6 .checkin-leerlingtabel,
+.main .stap6 .checkin-leerlingtabel thead,
+.main .stap6 .checkin-leerlingtabel tbody,
+.main .stap6 .checkin-leerlingtabel tr,
+.main .stap6 .checkin-leerlingtabel th,
+.main .stap6 .checkin-leerlingtabel td {
+  background: #ffffff !important;
+}
+
+.main .stap6 .checkin-deeltaak-blok {
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 1.25rem 0 !important;
+}
+
+.main .stap6 .checkin-leerlingtabel th {
+  color: #111111 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.main .stap6 .checkin-leerlingtabel td {
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.main .stap6 .ikkan-tekstveld {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 10px !important;
+}
+/* =========================
+   DEELTAAKEDITOR · SECTIETITELS MET ICOON
+========================= */
+
+.main .stap6 .sectie-titel-met-icoon {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.9rem !important;
+  margin: 0 !important;
+}
+
+.main .stap6 .sectie-titel-met-icoon img {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  opacity: 0.85 !important;
+}
+/* =====================================
+   STAP 6 · KNOPPEN ONTWERPSTUDIO
+===================================== */
+.stap6 .form-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 1rem;
+}
+
+.stap6 .form-actions .btn {
+  background: #ffffff !important;
+  color: #111111 !important;
+
+  border: 1px solid #c9a227 !important;
+  border-radius: 10px !important;
+
+  box-shadow: none !important;
+
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+
+  padding: 0.9rem 1.4rem !important;
+
+  min-width: 260px;
+}
+
+.stap6 .form-actions .btn:hover {
+  background: #faf7eb !important;
+  border-color: #c9a227 !important;
+}
+/* =====================================
+   LEERTAAKLAB · KNOPPENSTIJL
+===================================== */
+
+.btn-primary,
+.btn-secondary {
+  background: #ffffff !important;
+  color: #111111 !important;
+
+  border: 1px solid #c9a227 !important;
+  border-radius: 12px !important;
+
+  box-shadow: none !important;
+
+  font-weight: 600 !important;
+
+  transition: all 0.15s ease;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  background: #faf7eb !important;
+  border-color: #c9a227 !important;
+}
+textarea,
+input {
+  font-weight: 400 !important;
+  color: #111827 !important;
+}
+.stap6 .oefening-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.stap6 .oefening-label img {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+
+  display: block !important;
+}
+.stap6 .bron-keuzes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stap6 .bron-keuzes .form-label {
+  margin: 0;
+}
+
+.stap6 .bron-keuzes input {
+  margin-top: 0.4rem;
+}
+.onderwijsanalyse-linkknop {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  color: #6b7280 !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+
+  cursor: pointer !important;
+}
+
+.onderwijsanalyse-linkknop:hover {
+  color: #c9a227 !important;
+}
+.onderwijsanalyse-actie {
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.oefening-veld .matchtekst {
+  margin-top: 4px !important;
+  color: #9ca3af !important;
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+}
+.sidebar {
+  width: 310px !important;
+  min-width: 310px !important;
+}
+
+.logo-block {
+  width: 100% !important;
+  margin-bottom: 48px !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.logo-block img.logo {
+  width: 220px !important;
+}
+.opslaan-status {
+  align-self: center;
+  font-size: 0.85rem;
+  color: #6f6a60;
+  margin-left: 0.25rem;
+}

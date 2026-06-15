@@ -1,0 +1,751 @@
+/* =====================================
+   LEERTAAKLAB · DESIGN STUDIO BASIS
+   Geldt voor alle stappen
+===================================== */
+
+:root {
+  --studio-text: #111111;
+  --studio-muted: #6b7280;
+  --studio-border: #e5e7eb;
+  --studio-soft-border: #f3f4f6;
+  --studio-bg: #ffffff;
+  --studio-gold: #c9a227;
+  --studio-gold-dark: #b8921f;
+}
+
+/* Algemene tekst */
+
+.main,
+.main * {
+  box-shadow: none;
+}
+
+.main {
+  background: var(--studio-bg);
+  color: var(--studio-text);
+}
+
+/* Titels */
+
+.main h1,
+.main h2,
+.main h3,
+.main h4,
+.main .stap-titel {
+  color: var(--studio-text) !important;
+}
+
+.main .stap-titel {
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 !important;
+}
+
+/* Kop met icoon */
+
+.main .stap-kop {
+  margin-bottom: 2rem !important;
+}
+
+.main .stap-titel-rij {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.85rem !important;
+}
+
+.main .stap-icoon-img {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  flex: 0 0 20px !important;
+  object-fit: contain !important;
+}
+
+/* Intro */
+
+.main .step-intro {
+  max-width: 800px !important;
+  margin: 1.5rem 0 2rem 0 !important;
+
+  color: #4b5563 !important;
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+}
+
+/* =====================================
+   KAARTEN → KAARTLOOS
+===================================== */
+
+.main .summary-box,
+.main .card,
+.main .keuze-blok,
+.main .onderwijscontext-kaart,
+.main .doelkaart,
+.main .cluster-doelkaart,
+.main .vakgroep-blok,
+.main .doel-sectie,
+.main .cluster-rij {
+  background: transparent !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  border-top: 1px solid var(--studio-border) !important;
+
+  margin: 0 !important;
+  padding: 1.1rem 0 !important;
+
+  overflow: visible !important;
+}
+
+.main .summary-box:last-of-type,
+.main .card:last-of-type,
+.main .keuze-blok:last-of-type {
+  border-bottom: 1px solid var(--studio-border) !important;
+}
+
+/* =====================================
+   UITKLAPBLOKKEN
+===================================== */
+
+.main .keuze-toggle,
+.main .keuze-blok > button,
+.main .summary-box > button {
+  width: 100% !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  color: var(--studio-text) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+
+  cursor: pointer !important;
+}
+
+.main .keuze-toggle:hover,
+.main .keuze-blok > button:hover,
+.main .summary-box > button:hover {
+  background: transparent !important;
+}
+
+/* Plus/min */
+
+.main .keuze-toggle::after,
+.main .keuze-blok > button::after,
+.main .summary-box > button::after {
+  content: "+" !important;
+  color: var(--studio-muted) !important;
+  font-size: 1.25rem !important;
+  font-weight: 400 !important;
+}
+
+.main .keuze-toggle.open::after,
+.main .keuze-blok > button.open::after,
+.main .summary-box > button.open::after {
+  content: "−" !important;
+}
+
+/* Details / summary */
+
+.main summary {
+  cursor: pointer !important;
+  color: var(--studio-text) !important;
+  font-weight: 700 !important;
+  list-style: none !important;
+}
+
+.main summary::-webkit-details-marker {
+  display: none !important;
+}
+
+.main summary::after {
+  content: "+" !important;
+  float: right !important;
+  color: var(--studio-muted) !important;
+  font-size: 1.25rem !important;
+  font-weight: 400 !important;
+}
+
+.main details[open] > summary::after {
+  content: "−" !important;
+}
+
+/* =====================================
+   SAMENVATTING EN LABELS
+===================================== */
+
+.main .keuze-samenvatting {
+  padding: 0.75rem 0 0 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.main .keuze-samenvatting p,
+.main .matchtekst {
+  margin: 0 0 0.75rem 0 !important;
+  color: var(--studio-muted) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+}
+
+.main .keuze-samenvatting ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+
+  margin: 0.35rem 0 0 0 !important;
+  padding: 0 !important;
+
+  list-style: none !important;
+}
+
+.main .keuze-samenvatting li,
+.main .badge,
+.main .chip,
+.main .tag,
+.main .doel-code,
+.main .bijdrage-code,
+.main .cluster-code,
+.main .gekozen-badge {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+
+  padding: 0 !important;
+
+  color: var(--studio-text) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+
+  box-shadow: none !important;
+}
+
+.main .keuze-samenvatting li::before,
+.main .badge::before,
+.main .chip::before,
+.main .tag::before,
+.main .doel-code::before,
+.main .bijdrage-code::before,
+.main .cluster-code::before,
+.main .gekozen-badge::before {
+  content: "[" !important;
+  color: #9ca3af !important;
+}
+
+.main .keuze-samenvatting li::after,
+.main .badge::after,
+.main .chip::after,
+.main .tag::after,
+.main .doel-code::after,
+.main .bijdrage-code::after,
+.main .cluster-code::after,
+.main .gekozen-badge::after {
+  content: "]" !important;
+  color: #9ca3af !important;
+}
+
+/* =====================================
+   FORMULIEREN
+===================================== */
+
+.main input,
+.main textarea,
+.main select {
+  background: #ffffff !important;
+  color: var(--studio-text) !important;
+
+  border: 1px solid var(--studio-border) !important;
+  border-radius: 10px !important;
+
+  box-shadow: none !important;
+}
+
+.main input:focus,
+.main textarea:focus,
+.main select:focus {
+  outline: none !important;
+  border-color: var(--studio-gold) !important;
+}
+
+.main input[type="checkbox"] {
+  width: 15px !important;
+  height: 15px !important;
+  accent-color: var(--studio-gold) !important;
+}
+
+/* =====================================
+   VORIGE / VOLGENDE
+===================================== */
+
+.stap-navigatie {
+  margin-top: 48px !important;
+  padding: 24px 0 0 !important;
+
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--studio-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.stap-navigatie button {
+  background: var(--studio-gold) !important;
+  color: #111111 !important;
+
+  border: 1px solid var(--studio-gold) !important;
+  border-radius: 10px !important;
+
+  padding: 10px 16px !important;
+
+  font-size: 14px !important;
+  font-weight: 700 !important;
+
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.stap-navigatie button:hover {
+  background: var(--studio-gold-dark) !important;
+  border-color: var(--studio-gold-dark) !important;
+  color: #111111 !important;
+}
+
+/* =====================================
+   PAARS EN BLAUW NEUTRALISEREN
+===================================== */
+
+.main [style*="purple"],
+.main [style*="blue"] {
+  color: var(--studio-text) !important;
+}
+
+.main h3,
+.main strong {
+  color: var(--studio-text) !important;
+}
+/* =====================================
+   CONTEXTSAMENVATTING · ONTWERP TOT NU TOE
+===================================== */
+
+.main .onderwijscontext-kaart {
+  padding: 1.25rem 0 !important;
+  border-top: 1px solid var(--studio-border) !important;
+  border-bottom: 1px solid var(--studio-border) !important;
+}
+
+.main .onderwijscontext-kaart h3 {
+  margin: 0 0 1.25rem 0 !important;
+
+  color: var(--studio-text) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Elke regel compact en rustig */
+
+.main .context-regel {
+  display: grid !important;
+  grid-template-columns: 140px 1fr !important;
+  gap: 1rem !important;
+
+  padding: 0.45rem 0 !important;
+
+  border-top: 1px solid var(--studio-soft-border) !important;
+}
+
+.main .context-regel:first-of-type {
+  border-top: none !important;
+}
+
+/* Linkerkolom */
+
+.main .context-label {
+  color: var(--studio-muted) !important;
+
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+/* Rechterkolom */
+
+.main .context-waarde {
+  color: var(--studio-text) !important;
+
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+
+  max-width: 900px !important;
+}
+/* =====================================
+   VORIGE / VOLGENDE · TEKSTKNOP MET GOUDEN LIJN
+===================================== */
+
+.stap-navigatie {
+  margin-top: 48px !important;
+  padding: 24px 0 0 !important;
+
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--studio-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.stap-navigatie button {
+  background: transparent !important;
+  color: #111111 !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  padding: 0 0 4px 0 !important;
+
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+
+  box-shadow: none !important;
+  cursor: pointer !important;
+
+  border-bottom: 2px solid #c9a227 !important;
+}
+
+.stap-navigatie button:hover {
+  background: transparent !important;
+  color: #111111 !important;
+
+  border-bottom-color: #b8921f !important;
+}
+/* =====================================
+   CONTEXTSAMENVATTING · LETTERGROOTTE RUSTIGER
+===================================== */
+
+.main .context-regel {
+  grid-template-columns: 170px 1fr !important;
+  gap: 1rem !important;
+
+  padding: 0.55rem 0 !important;
+}
+
+.main .context-label {
+  color: #6b7280 !important;
+
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+.main .context-waarde {
+  color: #111111 !important;
+
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+
+  max-width: 850px !important;
+}
+/* =====================================
+   CONTEXTSAMENVATTING · COMPACT HULPBLOK
+===================================== */
+
+.main .onderwijscontext-kaart {
+  padding: 1rem 0 !important;
+  margin-bottom: 1.5rem !important;
+
+  border-top: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.main .onderwijscontext-kaart h3 {
+  margin: 0 0 0.8rem 0 !important;
+
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+
+  color: #111111 !important;
+}
+
+/* Regels compacter */
+
+.main .onderwijscontext-kaart .context-regel {
+  display: grid !important;
+  grid-template-columns: 130px 1fr !important;
+  gap: 0.75rem !important;
+
+  padding: 0.35rem 0 !important;
+
+  border-top: 1px solid #f3f4f6 !important;
+}
+
+.main .onderwijscontext-kaart .context-regel:first-of-type {
+  border-top: none !important;
+}
+
+/* Label kleiner en grijs */
+
+.main .onderwijscontext-kaart .context-label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+
+  color: #6b7280 !important;
+}
+
+/* Opgehaalde data kleiner en minder zwaar */
+
+.main .onderwijscontext-kaart .context-waarde,
+.main .onderwijscontext-kaart .context-waarde * {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+
+  color: #374151 !important;
+}
+
+.main .onderwijscontext-kaart .context-waarde {
+  max-width: 760px !important;
+}
+/* =====================================
+   STAP 4 · DEFINITIEVE OVERRIDE
+   Clusterlijst rustig maken
+===================================== */
+
+/* Buitenrand en blauwe achtergrond rond clusterlijst weg */
+.main .stap4 .cluster-overzicht,
+.main .stap4 details.cluster-rij,
+.main .stap4 details.cluster-rij[open],
+.main .stap4 .cluster-detail,
+.main .stap4 .cluster-doelen,
+.main .stap4 .cluster-doelkaart {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Cluster-overzicht als gewone lijst */
+.main .stap4 .cluster-overzicht {
+  margin-top: 1rem !important;
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+}
+
+/* Elke clusterregel */
+.main .stap4 details.cluster-rij {
+  border: none !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Summary helemaal schoon */
+.main .stap4 details.cluster-rij > summary {
+  position: relative !important;
+
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  grid-template-areas:
+    "titel doelen"
+    "vakken doelen" !important;
+
+  gap: 0.25rem 1rem !important;
+  align-items: start !important;
+
+  padding: 1rem 2rem 1rem 0 !important;
+
+  list-style: none !important;
+  list-style-type: none !important;
+  cursor: pointer !important;
+}
+
+/* Standaard driehoekje weg */
+.main .stap4 details.cluster-rij > summary::-webkit-details-marker {
+  display: none !important;
+}
+
+.main .stap4 details.cluster-rij > summary::marker {
+  content: "" !important;
+  display: none !important;
+}
+
+/* Dit voorkomt dat sommige browsers alsnog een driehoek tonen */
+.main .stap4 details.cluster-rij > summary {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+/* Clusternaam */
+.main .stap4 details.cluster-rij > summary span:nth-child(1) {
+  grid-area: titel !important;
+  color: #111111 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+/* Aantal doelen */
+.main .stap4 details.cluster-rij > summary span:nth-child(2) {
+  grid-area: doelen !important;
+  justify-self: end !important;
+
+  color: #111111 !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+.main .stap4 details.cluster-rij > summary span:nth-child(2)::before {
+  content: "[" !important;
+  color: #9ca3af !important;
+}
+
+.main .stap4 details.cluster-rij > summary span:nth-child(2)::after {
+  content: " doelen]" !important;
+  color: #9ca3af !important;
+}
+
+/* Vakken / bronnen */
+.main .stap4 details.cluster-rij > summary span:nth-child(3) {
+  grid-area: vakken !important;
+
+  color: #6b7280 !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+}
+
+/* Eigen plus/min rechts */
+.main .stap4 details.cluster-rij > summary::after {
+  content: "+" !important;
+
+  position: absolute !important;
+  right: 0 !important;
+  top: 1rem !important;
+
+  color: #6b7280 !important;
+  font-size: 1.2rem !important;
+  font-weight: 400 !important;
+}
+
+.main .stap4 details.cluster-rij[open] > summary::after {
+  content: "−" !important;
+}
+
+/* Open inhoud */
+.main .stap4 .cluster-detail {
+  padding: 0 0 1rem 0 !important;
+  border: none !important;
+}
+
+/* Beschrijving onder het cluster */
+.main .stap4 .cluster-detail > .matchtekst {
+  margin: 0 0 1rem 0 !important;
+  padding: 0 !important;
+
+  color: #4b5563 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+}
+
+/* Leerdoelkaarten rustiger */
+.main .stap4 .cluster-doelkaart {
+  border: none !important;
+  border-top: 1px solid #f3f4f6 !important;
+
+  margin: 0 !important;
+  padding: 1rem 0 !important;
+}
+
+/* Velden blijven wit */
+.main .stap4 .cluster-doelkaart input,
+.main .stap4 .cluster-doelkaart select,
+.main .stap4 .cluster-doelkaart textarea {
+  background: #ffffff !important;
+}
+/* =====================================
+   STAP 4 · INVULTEKST DOCENT RUSTIGER
+===================================== */
+
+/* Tekst die de docent invult in velden */
+.main .stap4 input,
+.main .stap4 textarea,
+.main .stap4 select,
+.main .stap4 .form-input,
+.main .stap4 .tekstveld-groot {
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  color: #4b5563 !important;
+
+  line-height: 1.5 !important;
+}
+
+/* Specifiek binnen leerdoelkaarten, zodat eerdere regels niet winnen */
+.main .stap4 .cluster-doelkaart input,
+.main .stap4 .cluster-doelkaart textarea,
+.main .stap4 .cluster-doelkaart select,
+.main .stap4 .cluster-doelkaart .form-input {
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  color: #4b5563 !important;
+}
+
+/* Placeholdertekst nog lichter */
+.main .stap4 input::placeholder,
+.main .stap4 textarea::placeholder {
+  color: #9ca3af !important;
+  font-weight: 400 !important;
+}
+/* =====================================
+   STAP 4 · DOELTEKST EN INVULTEKST GELIJK
+===================================== */
+
+/* Gewone leerdoeltekst */
+.main .stap4 .cluster-tekst p {
+  font-size: 0.98rem !important;
+  font-weight: 400 !important;
+  color: #4b5563 !important;
+  line-height: 1.65 !important;
+}
+
+/* Tekst die de docent kan invullen */
+.main .stap4 .cluster-doelkaart input,
+.main .stap4 .cluster-doelkaart textarea,
+.main .stap4 .cluster-doelkaart select,
+.main .stap4 .cluster-doelkaart .form-input,
+.main .stap4 .cluster-doelkaart .tekstveld-groot {
+  font-size: 0.98rem !important;
+  font-weight: 400 !important;
+  color: #4b5563 !important;
+  line-height: 1.65 !important;
+
+  font-family: inherit !important;
+}
+
+/* Ook de opties in de select niet vet */
+.main .stap4 .cluster-doelkaart select option {
+  font-weight: 400 !important;
+  color: #4b5563 !important;
+}

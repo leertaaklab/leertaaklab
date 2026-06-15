@@ -1,0 +1,2344 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+/* =====================================
+   STAP 8 · EXPORTEREN
+   Preview = PDF-export
+   Rustige werkboekopmaak
+===================================== */
+
+.stap8 {
+  max-width: 1240px;
+}
+
+/* =====================================
+   OVERZICHT EXPORTPRODUCTEN
+===================================== */
+
+.stap8-overzicht {
+  margin-bottom: 1.25rem;
+}
+
+.export-producten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.export-producten div {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 0.75rem;
+}
+
+.export-producten strong {
+  display: block;
+  color: #111111;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.export-producten span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #6b7280;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* =====================================
+   HOOFDLAYOUT
+===================================== */
+
+.stap8-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(480px, 1.1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.stap8-paneel,
+.stap8-previewpaneel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.werkboek-instellingen h3,
+.export-acties h3 {
+  margin-bottom: 1rem;
+}
+
+/* =====================================
+   INKLAPBLOKKEN
+===================================== */
+
+.stap8-inklap {
+  padding: 0;
+  overflow: hidden;
+}
+
+.stap8-inklap-kop {
+  width: 100%;
+  border: 0;
+  padding: 1rem 1.1rem;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #111111;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.stap8-inklap-kop:hover {
+  background: #fafafa;
+}
+
+.stap8-inklap-pijl {
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.stap8-inklap.open .stap8-inklap-pijl {
+  border-color: rgba(201, 162, 39, 0.45);
+  color: #111111;
+  background: rgba(201, 162, 39, 0.08);
+}
+
+.stap8-inklap-inhoud {
+  padding: 0 1.1rem 1.1rem;
+  border-top: 1px solid #f1f1f1;
+}
+
+/* =====================================
+   FORMULIEREN
+===================================== */
+
+.stap8-veld,
+.stap8-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.stap8-veld strong,
+.stap8-upload strong {
+  color: #111111;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.stap8-veld input,
+.stap8-veld select {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: #111111;
+  background: #ffffff;
+}
+
+.stap8-veld input:focus,
+.stap8-veld select:focus {
+  outline: none;
+  border-color: #c9a227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+}
+
+.stap8-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+.stap8-checkbox input,
+.samenstelling-regel input {
+  width: 16px;
+  height: 16px;
+}
+
+.stap8-upload-rij,
+.stap8-twee-kolommen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.stap8-upload input {
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.stap8-hint {
+  margin: 0.7rem 0 0;
+  color: #6b7280;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+/* =====================================
+   KLEURKEUZE
+===================================== */
+
+.kleur-keuzes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 0.55rem;
+}
+
+.kleur-keuze {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 0.45rem 0.6rem;
+  color: #374151;
+  font-size: 0.86rem;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.kleur-keuze.actief {
+  border-color: #c9a227;
+  background: rgba(201, 162, 39, 0.08);
+  color: #111111;
+  font-weight: 650;
+}
+
+.kleur-bol {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.eigen-kleur-veld input[type="color"] {
+  width: 88px;
+  height: 42px;
+  padding: 0.2rem;
+}
+
+/* =====================================
+   AUTEURS
+===================================== */
+
+.auteur-regel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.auteur-regel button {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  color: #374151;
+  font-size: 0.85rem;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.auteur-regel button:hover {
+  background: #f9fafb;
+}
+
+.auteur-toevoegen {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+}
+
+/* =====================================
+   SAMENSTELLING
+===================================== */
+
+.samenstelling-lijst {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.samenstelling-regel {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #374151;
+  font-size: 0.92rem;
+}
+
+/* =====================================
+   EXPORT
+===================================== */
+
+.export-acties p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.export-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.export-knoppen button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.stap8-export-melding {
+  margin-top: 0.85rem !important;
+  font-size: 0.88rem;
+}
+
+.stap8-export-melding.klaar {
+  color: #166534;
+}
+
+.stap8-export-melding.fout {
+  color: #991b1b;
+}
+
+.stap8-export-melding.bezig {
+  color: #6b7280;
+}
+
+/* =====================================
+   PREVIEWKOP
+===================================== */
+
+.preview-kop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.preview-kop h3 {
+  margin: 0;
+}
+
+.preview-kop span {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+/* =====================================
+   VOORBLAD PREVIEW
+===================================== */
+
+.voorblad-a4 {
+  --werkboek-kleur: #c9a227;
+  --pagina-zijmarge: 3.15rem;
+  --pagina-bovenmarge: 3rem;
+  --pagina-ondermarge: 3rem;
+
+  width: min(100%, 640px);
+  min-height: 905px;
+  margin: 0 auto;
+  padding: var(--pagina-bovenmarge) var(--pagina-zijmarge) var(--pagina-ondermarge);
+  background: #ffffff;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Geen zichtbare rand in de PDF. De summary-box om de preview geeft al voldoende kader in de app. */
+.voorblad-a4,
+.colofon-preview {
+  border: none;
+  box-shadow: none;
+}
+
+.voorblad-logo-rij {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 58px;
+}
+
+.voorblad-logo-vak,
+.voorblad-leertaaklab-logo {
+  min-width: 110px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.voorblad-logo-vak img {
+  max-width: 132px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.voorblad-soort {
+  color: #737373;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.voorblad-leertaaklab-logo {
+  justify-content: flex-end;
+}
+
+.voorblad-leertaaklab-logo img {
+  max-width: 112px;
+  max-height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+.leertaaklab-logo-tekst {
+  color: #111111;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.voorblad-midden {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 8.6rem 0 2.2rem;
+}
+
+.voorblad-label {
+  margin: 0 0 0.8rem;
+  color: #737373;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.voorblad-accentlijn {
+  width: 84px;
+  height: 3px;
+  margin-bottom: 1.35rem;
+  background: var(--werkboek-kleur);
+}
+
+.voorblad-midden h1 {
+  max-width: 520px;
+  margin: 0;
+  color: #111111;
+  font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+  line-height: 1.08;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+}
+
+.voorblad-ondertitel {
+  max-width: 440px;
+  margin: 0.85rem 0 0;
+  color: #374151;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.voorblad-vakken {
+  margin: 1.25rem 0 0;
+  color: #111111;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.voorblad-meta-blok {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.voorblad-meta-blok p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.voorblad-footerlijn {
+  height: 0;
+  min-height: 0;
+  margin-top: auto;
+  border-top: 2px solid var(--werkboek-kleur);
+  display: block;
+}
+
+.voorblad-banner {
+  width: 100%;
+  border-top: 2px solid var(--werkboek-kleur);
+  overflow: hidden;
+  background: transparent;
+}
+
+.voorblad-banner.met-foto {
+  height: 170px;
+}
+
+.voorblad-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* De grijze placeholder verschijnt niet meer in preview/PDF. */
+.voorblad-banner-placeholder {
+  display: none;
+}
+
+/* =====================================
+   TEKSTGROOTTE PREVIEW
+===================================== */
+
+.tekst-compact {
+  font-size: 0.92rem;
+}
+
+.tekst-standaard {
+  font-size: 1rem;
+}
+
+.tekst-ruim {
+  font-size: 1.08rem;
+}
+
+.voorblad-a4.tekst-compact h1 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+}
+
+.voorblad-a4.tekst-ruim h1 {
+  font-size: clamp(2.05rem, 4.1vw, 2.9rem);
+}
+
+/* =====================================
+   WERKBOEK OVERZICHT
+===================================== */
+
+.werkboek-overzicht {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.overzicht-regel,
+.overzicht-groep {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 0.75rem;
+}
+
+.overzicht-regel strong,
+.overzicht-groep > strong {
+  display: block;
+  color: #111111;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.overzicht-regel span,
+.overzicht-groep p,
+.overzicht-groep li,
+.overzicht-deeltaak span {
+  color: #6b7280;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.overzicht-regel span {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.overzicht-deeltaak {
+  margin-top: 0.55rem;
+}
+
+.overzicht-deeltaak ul,
+.overzicht-groep ul {
+  margin: 0.35rem 0 0 1rem;
+  padding: 0;
+}
+
+/* =====================================
+   COLOFON PREVIEW
+   Kwart pagina · links onder
+===================================== */
+
+.colofon-preview {
+  --werkboek-kleur: #c9a227;
+  --pagina-zijmarge: 3.15rem;
+  --pagina-ondermarge: 3rem;
+
+  width: min(100%, 640px);
+  margin: 0 auto;
+  background: #ffffff;
+  color: #111111;
+  box-sizing: border-box;
+}
+
+.colofon-preview.kwart-onder {
+  min-height: 905px;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.colofon-kaart {
+  width: 58%;
+  min-height: 25%;
+  margin: 0 0 var(--pagina-ondermarge) var(--pagina-zijmarge);
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--werkboek-kleur);
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 0.8rem;
+}
+
+.colofon-marge span {
+  display: block;
+  width: 3px;
+  height: 36px;
+  margin-top: 0.1rem;
+  background: var(--werkboek-kleur);
+}
+
+.colofon-inhoud {
+  max-width: 100%;
+}
+
+.colofon-label {
+  margin: 0 0 0.25rem;
+  color: #737373;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.colofon-preview h4 {
+  margin: 0 0 0.55rem;
+  color: #111111;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  font-weight: 720;
+}
+
+.colofon-preview dl {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.colofon-preview dl div {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 0.55rem;
+  border-bottom: 1px solid #eeeeee;
+  padding: 0.22rem 0;
+}
+
+.colofon-preview dt {
+  color: #6b7280;
+  font-size: 0.48rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.colofon-preview dd {
+  margin: 0;
+  color: #111111;
+  font-size: 0.5rem;
+  line-height: 1.3;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+  .stap8-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .voorblad-a4 {
+    min-height: 760px;
+  }
+
+  .colofon-preview.kwart-onder {
+    min-height: 760px;
+  }
+
+  .colofon-kaart {
+    --pagina-zijmarge: 2.6rem;
+    --pagina-ondermarge: 2.6rem;
+    width: 62%;
+    margin: 0 0 var(--pagina-ondermarge) var(--pagina-zijmarge);
+  }
+
+  .voorblad-midden {
+    padding-top: 6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .stap8-upload-rij,
+  .stap8-twee-kolommen,
+  .auteur-regel {
+    grid-template-columns: 1fr;
+  }
+
+  .voorblad-a4 {
+    --pagina-zijmarge: 1.4rem;
+    --pagina-bovenmarge: 1.4rem;
+    --pagina-ondermarge: 1.4rem;
+    min-height: 640px;
+    padding: var(--pagina-bovenmarge) var(--pagina-zijmarge) var(--pagina-ondermarge);
+  }
+
+  .colofon-preview.kwart-onder {
+    min-height: 640px;
+  }
+
+  .colofon-kaart {
+    --pagina-zijmarge: 1.4rem;
+    --pagina-ondermarge: 1.4rem;
+    width: 80%;
+    margin: 0 0 var(--pagina-ondermarge) var(--pagina-zijmarge);
+    grid-template-columns: 20px 1fr;
+  }
+
+  .voorblad-midden {
+    padding-top: 4rem;
+  }
+
+  .voorblad-banner.met-foto {
+    height: 140px;
+  }
+
+  .colofon-preview dl div {
+    grid-template-columns: 72px 1fr;
+    gap: 0.4rem;
+  }
+}
+
+
+/* =====================================
+   VOLLEDIGE PDF-EXPORT
+   Verborgen renderlaag + werkboekpagina's
+===================================== */
+
+.pdf-export-laag {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 640px;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 1;
+  z-index: -1;
+}
+
+.pdf-export-container {
+  width: 640px;
+  background: #ffffff;
+}
+
+.pdf-export-container .voorblad-a4,
+.pdf-export-container .colofon-preview,
+.werkboekpagina-a4 {
+  width: 640px;
+  min-height: 905px;
+  margin: 0;
+  background: #ffffff;
+  color: #111111;
+  box-sizing: border-box;
+}
+
+.werkboekpagina-a4 {
+  --werkboek-kleur: #c9a227;
+  --pagina-zijmarge: 3.15rem;
+  --pagina-bovenmarge: 3rem;
+  --pagina-ondermarge: 3rem;
+
+  padding: var(--pagina-bovenmarge) var(--pagina-zijmarge)
+    var(--pagina-ondermarge);
+  display: flex;
+  flex-direction: column;
+}
+
+.werkboekpagina-layout {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 1rem;
+}
+
+.werkboekpagina-marge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.werkboek-icoon {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 0.55rem;
+  color: #565656;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.werkboekpagina-marge span {
+  display: block;
+  width: 3px;
+  height: 42px;
+  background: var(--werkboek-kleur);
+}
+
+.werkboekpagina-label {
+  margin: 0 0 0.35rem;
+  color: #737373;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.werkboekpagina-inhoud h2 {
+  margin: 0 0 1.2rem;
+  color: #111111;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+
+.werkboekpagina-inhoud p {
+  margin: 0 0 0.85rem;
+  color: #111111;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.werkboekpagina-footerlijn {
+  height: 0;
+  min-height: 0;
+  margin-top: auto;
+  border-top: 2px solid var(--werkboek-kleur);
+}
+
+.pdf-hint {
+  color: #6b7280 !important;
+  font-size: 0.82rem !important;
+}
+
+.pdf-info-grid {
+  display: grid;
+  gap: 0;
+  margin: 1.1rem 0;
+  max-width: 500px;
+}
+
+.pdf-info-grid div {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 0.85rem;
+  border-bottom: 1px solid #eeeeee;
+  padding: 0.48rem 0;
+}
+
+.pdf-info-grid dt {
+  color: #6b7280;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.pdf-info-grid dd {
+  margin: 0;
+  color: #111111;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.pdf-check-tabel,
+.pdf-route-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.74rem;
+}
+
+.pdf-check-tabel th,
+.pdf-check-tabel td,
+.pdf-route-tabel th,
+.pdf-route-tabel td {
+  border-bottom: 1px solid #eeeeee;
+  padding: 0.42rem 0.35rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.35;
+}
+
+.pdf-check-tabel th,
+.pdf-route-tabel th {
+  color: #111111;
+  font-weight: 700;
+}
+
+.pdf-check-tabel th:nth-child(n + 2),
+.pdf-check-tabel td:nth-child(n + 2),
+.pdf-route-tabel th:last-child,
+.pdf-route-tabel td:last-child {
+  text-align: center;
+  width: 72px;
+}
+
+.pdf-vragenlijst {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.pdf-vraag strong {
+  display: block;
+  color: #111111;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.pdf-vraag span {
+  display: block;
+  height: 1.35rem;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+.pdf-compacte-lijst,
+.pdf-onderdeel ul {
+  margin: 0.4rem 0 0 1.05rem;
+  padding: 0;
+}
+
+.pdf-compacte-lijst li,
+.pdf-onderdeel li {
+  margin: 0 0 0.28rem;
+  color: #111111;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.pdf-onderdeel {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pdf-onderdeel h3 {
+  margin: 0 0 0.35rem;
+  color: #111111;
+  font-size: 0.86rem;
+  font-weight: 720;
+}
+
+.pdf-onderdeel p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+
+.pdf-info-blok {
+  margin-top: 1rem;
+}
+
+.pdf-info-blok h3 {
+  margin: 0 0 0.45rem;
+  color: #111111;
+  font-size: 0.9rem;
+  font-weight: 720;
+}
+
+.pdf-info-blok .pdf-info-grid {
+  margin-top: 0.35rem;
+}
+
+
+/* =====================================
+   COMPACT EXPORTOVERZICHT
+===================================== */
+
+.stap8-overzicht-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 0.85rem 0 1.25rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.stap8-overzicht-compact div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.stap8-overzicht-compact strong {
+  color: #111111;
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.stap8-overzicht-compact span {
+  color: #6b7280;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.stap8-overzicht-compact div + div::before {
+  content: "•";
+  color: #c9a227;
+  margin-right: 0.15rem;
+}
+
+@media (max-width: 640px) {
+  .stap8-overzicht-compact {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .stap8-overzicht-compact div + div::before {
+    content: "";
+    margin: 0;
+  }
+}
+
+
+.samenstelling-regel span {
+  line-height: 1.35;
+}
+
+.pdf-check-tabel td:first-child,
+.pdf-check-tabel th:first-child {
+  width: auto;
+}
+
+
+.werkboekpagina-label {
+  max-width: 480px;
+}
+
+
+/* =====================================
+   INHOUDSOPGAVE EN PAGINANUMMERS
+===================================== */
+
+.pdf-export-container .voorblad-a4,
+.pdf-export-container .colofon-preview,
+.werkboekpagina-a4 {
+  position: relative;
+  overflow: hidden;
+}
+
+.pdf-paginanummer {
+  position: absolute;
+  right: var(--pagina-zijmarge, 3.15rem);
+  bottom: 1.1rem;
+  color: #9ca3af;
+  font-size: 0.62rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.pdf-inhoudsopgave {
+  display: grid;
+  gap: 0.42rem;
+  margin-top: 1.3rem;
+  max-width: 500px;
+}
+
+.pdf-inhoudsopgave-regel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 0.45rem;
+  color: #111111;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.pdf-inhoudsopgave-regel.sub {
+  padding-left: 1rem;
+  color: #4b5563;
+  font-size: 0.76rem;
+}
+
+.pdf-inhoudsopgave-regel i {
+  border-bottom: 1px dotted #d4d4d4;
+  transform: translateY(-0.22rem);
+}
+
+.pdf-inhoudsopgave-regel strong {
+  color: #6b7280;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+
+/* Inleiding: leerlinggerichte samenvatting */
+.pdf-info-blok h3 {
+  letter-spacing: 0;
+}
+
+
+/* =====================================
+   ICONEN IN WERKBOEKPAGINA'S
+   Sluit aan bij de leerlingpreview
+===================================== */
+
+.werkboekpagina-label {
+  color: #565656;
+}
+
+.pdf-export-container .werkboekpagina-a4 {
+  box-shadow: none;
+  border: none;
+}
+
+
+/* =====================================
+   COMPACTERE PDF-LAYOUT
+   Meer wit links + rustiger iconen
+===================================== */
+
+.werkboekpagina-a4 {
+  --pagina-linkermarge: 4.35rem;
+  --pagina-rechtermarge: 2.85rem;
+  --pagina-bovenmarge: 2.75rem;
+  --pagina-ondermarge: 2.85rem;
+
+  padding:
+    var(--pagina-bovenmarge)
+    var(--pagina-rechtermarge)
+    var(--pagina-ondermarge)
+    var(--pagina-linkermarge);
+}
+
+.werkboekpagina-layout {
+  grid-template-columns: 30px 1fr;
+  gap: 0.8rem;
+}
+
+.werkboekpagina-marge {
+  align-items: center;
+}
+
+.werkboek-icoon {
+  width: 15px;
+  height: 15px;
+  margin-bottom: 0.42rem;
+  color: #6f6f6f;
+  stroke-width: 1.35;
+}
+
+.werkboekpagina-marge span {
+  width: 3px;
+  height: 34px;
+}
+
+.werkboekpagina-label {
+  margin-bottom: 0.28rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+}
+
+.werkboekpagina-inhoud h2 {
+  margin-bottom: 0.95rem;
+  font-size: 1.26rem;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.werkboekpagina-inhoud p {
+  margin-bottom: 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.48;
+}
+
+.pdf-info-blok {
+  margin-top: 0.85rem;
+}
+
+.pdf-info-blok h3,
+.pdf-onderdeel h3 {
+  font-size: 0.78rem;
+}
+
+.pdf-info-grid {
+  margin: 0.75rem 0;
+}
+
+.pdf-info-grid div {
+  grid-template-columns: 118px 1fr;
+  gap: 0.7rem;
+  padding: 0.36rem 0;
+}
+
+.pdf-info-grid dt {
+  font-size: 0.68rem;
+}
+
+.pdf-info-grid dd {
+  font-size: 0.74rem;
+  line-height: 1.34;
+}
+
+.pdf-check-tabel,
+.pdf-route-tabel {
+  margin-top: 0.75rem;
+  font-size: 0.68rem;
+}
+
+.pdf-check-tabel th,
+.pdf-check-tabel td,
+.pdf-route-tabel th,
+.pdf-route-tabel td {
+  padding: 0.34rem 0.3rem;
+  line-height: 1.28;
+}
+
+.pdf-vragenlijst {
+  gap: 0.78rem;
+}
+
+.pdf-vraag strong {
+  margin-bottom: 0.36rem;
+  font-size: 0.76rem;
+}
+
+.pdf-vraag span {
+  height: 1.12rem;
+}
+
+.pdf-onderdeel {
+  margin-bottom: 0.72rem;
+  padding-bottom: 0.48rem;
+}
+
+.pdf-onderdeel p,
+.pdf-compacte-lijst li,
+.pdf-onderdeel li {
+  font-size: 0.74rem;
+  line-height: 1.38;
+}
+
+.pdf-inhoudsopgave {
+  margin-top: 1rem;
+  gap: 0.34rem;
+}
+
+.pdf-inhoudsopgave-regel {
+  font-size: 0.74rem;
+}
+
+.pdf-inhoudsopgave-regel.sub {
+  padding-left: 0.85rem;
+  font-size: 0.69rem;
+}
+
+.pdf-paginanummer {
+  right: var(--pagina-rechtermarge, 2.85rem);
+  bottom: 0.95rem;
+  font-size: 0.56rem;
+}
+
+/* Colofon blijft linksonder, maar volgt dezelfde linkermarge */
+.colofon-kaart {
+  margin-left: var(--pagina-linkermarge, 4.35rem);
+  margin-bottom: var(--pagina-ondermarge, 2.85rem);
+}
+
+/* Mobiel blijft bruikbaar in de preview */
+@media (max-width: 640px) {
+  .werkboekpagina-a4 {
+    --pagina-linkermarge: 2.1rem;
+    --pagina-rechtermarge: 1.4rem;
+    --pagina-bovenmarge: 1.6rem;
+    --pagina-ondermarge: 1.6rem;
+  }
+
+  .werkboekpagina-layout {
+    grid-template-columns: 24px 1fr;
+    gap: 0.65rem;
+  }
+
+  .werkboek-icoon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+
+/* =====================================
+   VOETTEKST IN PLAATS VAN GOUDEN ONDERLIJN
+===================================== */
+
+.werkboekpagina-footerlijn {
+  display: none;
+}
+
+.werkboekpagina-voet {
+  margin-top: auto;
+}
+
+.werkboekpagina-voetlijn {
+  width: 100%;
+  border-top: 1px solid #d9d9d9;
+}
+
+.werkboekpagina-voettekst {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.55rem;
+  color: #8a8f98;
+  font-size: 0.52rem;
+  line-height: 1;
+}
+
+.werkboekpagina-voettekst span:last-child {
+  text-align: right;
+}
+
+/* Paginanummer blijft rechtsonder, iets boven/naast de voettekst */
+.pdf-paginanummer {
+  bottom: 0.95rem;
+  color: #8a8f98;
+}
+
+/* De contentpagina's hebben onderaan geen gouden lijn meer. */
+.pdf-export-container .werkboekpagina-a4 .werkboekpagina-footerlijn {
+  border-top: 0;
+}
+
+
+
+/* =====================================
+   DEFINITIEVE PDF-OPMAAK · PREVIEWSTIJL
+   - geen gouden footer op voorblad/colofon
+   - brede witte linkermarge
+   - eigen iconen zichtbaar in PDF
+===================================== */
+
+/* Titelpagina: meer wit links/rechts, geen gouden footerlijn onderaan */
+.pdf-export-container .voorblad-a4,
+.voorblad-a4 {
+  --pagina-linkermarge: 5.35rem;
+  --pagina-rechtermarge: 3.45rem;
+  --pagina-bovenmarge: 3rem;
+  --pagina-ondermarge: 3rem;
+
+  padding:
+    var(--pagina-bovenmarge)
+    var(--pagina-rechtermarge)
+    var(--pagina-ondermarge)
+    var(--pagina-linkermarge);
+}
+
+.pdf-export-container .voorblad-footerlijn,
+.voorblad-footerlijn {
+  border-top: 0 !important;
+  height: 0;
+  min-height: 0;
+}
+
+.pdf-export-container .voorblad-banner,
+.voorblad-banner {
+  border-top: 0 !important;
+}
+
+/* De kleine accentlijn bij 'LeertaakLab · werkboek' mag blijven als stijlaccent */
+.pdf-export-container .voorblad-accentlijn,
+.voorblad-accentlijn {
+  height: 3px;
+}
+
+/* Colofon: kaart naar rechts, geen gouden onderlijn/footer */
+.pdf-export-container .colofon-preview,
+.colofon-preview {
+  --pagina-linkermarge: 5.35rem;
+  --pagina-rechtermarge: 3.45rem;
+  --pagina-ondermarge: 3rem;
+}
+
+.pdf-export-container .colofon-kaart,
+.colofon-kaart {
+  width: 55%;
+  margin-left: var(--pagina-linkermarge, 5.35rem) !important;
+  margin-bottom: var(--pagina-ondermarge, 3rem) !important;
+  border-bottom: 0 !important;
+}
+
+/* Geen gouden colofonlijn in de marge */
+.pdf-export-container .colofon-marge span,
+.colofon-marge span {
+  display: none !important;
+}
+
+.pdf-export-container .colofon-kaart,
+.colofon-kaart {
+  grid-template-columns: 0 1fr;
+  gap: 0;
+}
+
+/* Inhoudspagina's: meer wit links, rustige previewstijl */
+.pdf-export-container .werkboekpagina-a4,
+.werkboekpagina-a4 {
+  --pagina-linkermarge: 5.65rem;
+  --pagina-rechtermarge: 3.25rem;
+  --pagina-bovenmarge: 2.95rem;
+  --pagina-ondermarge: 2.8rem;
+
+  width: 640px;
+  min-height: 905px;
+  margin: 0;
+  padding:
+    var(--pagina-bovenmarge)
+    var(--pagina-rechtermarge)
+    var(--pagina-ondermarge)
+    var(--pagina-linkermarge);
+  background: #ffffff;
+  color: #111111;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Bovenlabel zonder icoon, zoals in de previewstijl */
+.pdf-export-container .werkboekpagina-label,
+.werkboekpagina-label {
+  margin: 0 0 1.1rem;
+  color: #111111;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Icoonkolom: geen gouden lijn, alleen icoon in de witte marge */
+.pdf-export-container .werkboekpagina-layout,
+.werkboekpagina-layout {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 0.82rem;
+  align-items: start;
+}
+
+.pdf-export-container .werkboekpagina-marge,
+.werkboekpagina-marge {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 0.12rem;
+}
+
+.pdf-export-container .werkboekpagina-marge span,
+.werkboekpagina-marge span {
+  display: none !important;
+}
+
+/* SVG's als img; deze worden in JS omgezet naar data-uri voor html2canvas */
+.pdf-export-container .werkboek-icoon,
+.werkboek-icoon {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  object-fit: contain;
+  display: block !important;
+  opacity: 0.9;
+  filter: grayscale(1) brightness(0.35);
+}
+
+/* Content rustiger en iets compacter */
+.pdf-export-container .werkboekpagina-inhoud,
+.werkboekpagina-inhoud {
+  max-width: 505px;
+}
+
+.pdf-export-container .werkboekpagina-inhoud h2,
+.werkboekpagina-inhoud h2 {
+  margin: 0 0 0.58rem;
+  max-width: 505px;
+  color: #111111;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+}
+
+.pdf-export-container .werkboekpagina-inhoud p,
+.werkboekpagina-inhoud p {
+  max-width: 505px;
+  margin: 0 0 0.58rem;
+  color: #333333;
+  font-size: 0.64rem;
+  line-height: 1.45;
+}
+
+.pdf-export-container .pdf-hint,
+.pdf-hint {
+  color: #6b7280 !important;
+  font-size: 0.56rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Tabellen compacter */
+.pdf-export-container .pdf-check-tabel,
+.pdf-export-container .pdf-route-tabel,
+.pdf-check-tabel,
+.pdf-route-tabel {
+  width: 100%;
+  max-width: 505px;
+  border-collapse: collapse;
+  margin-top: 0.55rem;
+  font-size: 0.54rem;
+}
+
+.pdf-export-container .pdf-check-tabel th,
+.pdf-export-container .pdf-check-tabel td,
+.pdf-export-container .pdf-route-tabel th,
+.pdf-export-container .pdf-route-tabel td,
+.pdf-check-tabel th,
+.pdf-check-tabel td,
+.pdf-route-tabel th,
+.pdf-route-tabel td {
+  border-bottom: 1px solid #d7dde5;
+  padding: 0.29rem 0.25rem;
+  line-height: 1.25;
+  vertical-align: top;
+}
+
+.pdf-export-container .pdf-check-tabel th,
+.pdf-export-container .pdf-route-tabel th,
+.pdf-check-tabel th,
+.pdf-route-tabel th {
+  color: #111111;
+  font-weight: 800;
+}
+
+.pdf-export-container .pdf-check-tabel th:nth-child(n + 3),
+.pdf-export-container .pdf-check-tabel td:nth-child(n + 3),
+.pdf-check-tabel th:nth-child(n + 3),
+.pdf-check-tabel td:nth-child(n + 3) {
+  text-align: center;
+  width: 52px;
+}
+
+/* Info-blokken */
+.pdf-export-container .pdf-info-blok,
+.pdf-info-blok {
+  margin-top: 0.75rem;
+}
+
+.pdf-export-container .pdf-info-blok h3,
+.pdf-export-container .pdf-onderdeel h3,
+.pdf-info-blok h3,
+.pdf-onderdeel h3 {
+  margin: 0 0 0.35rem;
+  color: #111111;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.pdf-export-container .pdf-info-grid,
+.pdf-info-grid {
+  max-width: 505px;
+  margin: 0.45rem 0 0;
+  display: grid;
+  gap: 0;
+}
+
+.pdf-export-container .pdf-info-grid div,
+.pdf-info-grid div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 0.65rem;
+  border-bottom: 1px solid #eeeeee;
+  padding: 0.29rem 0;
+}
+
+.pdf-export-container .pdf-info-grid dt,
+.pdf-info-grid dt {
+  color: #6b7280;
+  font-size: 0.54rem;
+  font-weight: 800;
+}
+
+.pdf-export-container .pdf-info-grid dd,
+.pdf-info-grid dd {
+  margin: 0;
+  color: #111111;
+  font-size: 0.58rem;
+  line-height: 1.35;
+}
+
+/* Kennischeck */
+.pdf-export-container .pdf-vragenlijst,
+.pdf-vragenlijst {
+  display: grid;
+  gap: 0.82rem;
+  max-width: 505px;
+  margin-top: 0.6rem;
+}
+
+.pdf-export-container .pdf-vraag strong,
+.pdf-vraag strong {
+  display: block;
+  margin-bottom: 0.32rem;
+  color: #111111;
+  font-size: 0.58rem;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.pdf-export-container .pdf-vraag span,
+.pdf-vraag span {
+  display: block;
+  height: 1rem;
+  border-bottom: 1px solid #bfc7d1;
+}
+
+/* Oefenpagina's */
+.pdf-export-container .pdf-onderdeel,
+.pdf-onderdeel {
+  margin: 0 0 0.58rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.pdf-export-container .pdf-onderdeel p,
+.pdf-export-container .pdf-compacte-lijst li,
+.pdf-export-container .pdf-onderdeel li,
+.pdf-onderdeel p,
+.pdf-compacte-lijst li,
+.pdf-onderdeel li {
+  color: #111111;
+  font-size: 0.58rem;
+  line-height: 1.38;
+}
+
+/* Inhoudsopgave */
+.pdf-export-container .pdf-inhoudsopgave,
+.pdf-inhoudsopgave {
+  max-width: 505px;
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.pdf-export-container .pdf-inhoudsopgave-regel,
+.pdf-inhoudsopgave-regel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 0.42rem;
+  color: #111111;
+  font-size: 0.6rem;
+  line-height: 1.3;
+}
+
+.pdf-export-container .pdf-inhoudsopgave-regel.sub,
+.pdf-inhoudsopgave-regel.sub {
+  padding-left: 0.78rem;
+  color: #4b5563;
+  font-size: 0.55rem;
+}
+
+.pdf-export-container .pdf-inhoudsopgave-regel i,
+.pdf-inhoudsopgave-regel i {
+  border-bottom: 1px dotted #d4d4d4;
+  transform: translateY(-0.18rem);
+}
+
+.pdf-export-container .pdf-inhoudsopgave-regel strong,
+.pdf-inhoudsopgave-regel strong {
+  color: #6b7280;
+  font-size: 0.56rem;
+  font-weight: 800;
+}
+
+/* Voettekst: alleen dun grijs, nooit goud */
+.pdf-export-container .werkboekpagina-footerlijn,
+.werkboekpagina-footerlijn {
+  display: none !important;
+}
+
+.pdf-export-container .werkboekpagina-voet,
+.werkboekpagina-voet {
+  margin-top: auto;
+}
+
+.pdf-export-container .werkboekpagina-voetlijn,
+.werkboekpagina-voetlijn {
+  width: 100%;
+  border-top: 1px solid #dddddd;
+}
+
+.pdf-export-container .werkboekpagina-voettekst,
+.werkboekpagina-voettekst {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.52rem;
+  color: #8a8f98;
+  font-size: 0.5rem;
+  line-height: 1;
+}
+
+/* Paginanummer klein rechtsonder */
+.pdf-export-container .pdf-paginanummer,
+.pdf-paginanummer {
+  position: absolute;
+  right: var(--pagina-rechtermarge, 3.25rem);
+  bottom: 0.86rem;
+  color: #8a8f98;
+  font-size: 0.5rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+/* Responsive preview */
+@media (max-width: 640px) {
+  .pdf-export-container .voorblad-a4,
+  .voorblad-a4,
+  .pdf-export-container .werkboekpagina-a4,
+  .werkboekpagina-a4 {
+    --pagina-linkermarge: 2.2rem;
+    --pagina-rechtermarge: 1.35rem;
+    --pagina-bovenmarge: 1.55rem;
+    --pagina-ondermarge: 1.55rem;
+  }
+
+  .pdf-export-container .werkboekpagina-layout,
+  .werkboekpagina-layout {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .pdf-export-container .werkboek-icoon,
+  .werkboek-icoon {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+
+/* =====================================
+   WERKBLADMATERIAAL UIT STAP 7 IN PDF
+===================================== */
+
+.pdf-materiaal-overzicht {
+  margin-top: 0.85rem;
+  padding-top: 0.58rem;
+  border-top: 1px solid #eeeeee;
+}
+
+.pdf-materiaal-overzicht h3,
+.pdf-materiaal-overzicht strong {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: #111111;
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.pdf-materiaal-overzicht div + div {
+  margin-top: 0.55rem;
+}
+
+.pdf-materiaal-overzicht ul {
+  margin: 0.2rem 0 0 0.85rem;
+  padding: 0;
+}
+
+.pdf-materiaal-overzicht li {
+  margin: 0 0 0.18rem;
+  color: #111111;
+  font-size: 0.56rem;
+  line-height: 1.35;
+}
+
+.pdf-werkbladblok p,
+.pdf-hulpbronblok p,
+.pdf-bronblok p,
+.pdf-casusblok p,
+.pdf-vraagblok p {
+  margin: 0 0 0.48rem;
+  color: #111111;
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+
+.pdf-vraagtekst {
+  font-weight: 700;
+}
+
+.pdf-antwoordlijnen {
+  display: grid;
+  gap: 0.48rem;
+  margin-top: 0.55rem;
+}
+
+.pdf-antwoordlijnen span {
+  display: block;
+  height: 1rem;
+  border-bottom: 1px solid #bfc7d1;
+}
+
+.pdf-invultabel {
+  width: 100%;
+  max-width: 505px;
+  border-collapse: collapse;
+  margin-top: 0.35rem;
+  font-size: 0.56rem;
+}
+
+.pdf-invultabel th,
+.pdf-invultabel td {
+  border-bottom: 1px solid #d7dde5;
+  padding: 0.38rem 0.32rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.3;
+}
+
+.pdf-invultabel th {
+  color: #111111;
+  font-weight: 800;
+}
+
+.pdf-invultabel td {
+  min-height: 1.2rem;
+  height: 1.2rem;
+}
+
+.pdf-checkboxlijst {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdf-checkboxlijst li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 0.45rem;
+  align-items: start;
+}
+
+.pdf-checkboxlijst span {
+  color: #111111;
+  font-size: 0.58rem;
+  line-height: 1.4;
+}
+
+.pdf-checkboxlijst p {
+  margin: 0;
+  color: #111111;
+  font-size: 0.6rem;
+  line-height: 1.4;
+}
+
+.pdf-bronlink {
+  margin-top: 0.45rem !important;
+  color: #4b5563 !important;
+  font-size: 0.54rem !important;
+  word-break: break-word;
+}
+
+.pdf-qr-placeholder {
+  width: 58px;
+  height: 58px;
+  margin-top: 0.7rem;
+  border: 1px solid #d7dde5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.pdf-afbeeldingblok img,
+.pdf-afbeelding-placeholder {
+  width: 100%;
+  max-width: 360px;
+  max-height: 220px;
+  object-fit: contain;
+  display: block;
+  border: 1px solid #eeeeee;
+}
+
+.pdf-afbeelding-placeholder {
+  height: 150px;
+  background: #fafafa;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+}
+
+.pdf-afbeeldingblok p {
+  margin-top: 0.45rem;
+  color: #6b7280;
+  font-size: 0.56rem;
+  line-height: 1.4;
+}
+
+.pdf-begrippenlijst {
+  display: grid;
+  gap: 0;
+  margin: 0.4rem 0 0;
+  max-width: 505px;
+}
+
+.pdf-begrippenlijst div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0.7rem;
+  border-bottom: 1px solid #eeeeee;
+  padding: 0.32rem 0;
+}
+
+.pdf-begrippenlijst dt {
+  color: #111111;
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.pdf-begrippenlijst dd {
+  margin: 0;
+  color: #333333;
+  font-size: 0.58rem;
+  line-height: 1.35;
+}
+
+.pdf-stappenlijst {
+  margin: 0.4rem 0 0 0.9rem;
+  padding: 0;
+}
+
+.pdf-stappenlijst li {
+  margin: 0 0 0.34rem;
+  padding-left: 0.25rem;
+  color: #111111;
+  font-size: 0.6rem;
+  line-height: 1.42;
+}
+
+
+
+/* =====================================
+   LOGO EN BANNER FIX
+   - LeertaakLab-logo zichtbaar in preview en PDF
+   - banner behoudt verhouding
+   - geen gouden footer onder voorblad/colofon
+===================================== */
+
+/* Logo rechtsboven op het voorblad */
+.pdf-export-container .voorblad-leertaaklab-logo,
+.voorblad-leertaaklab-logo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-width: 130px;
+  min-height: 52px;
+}
+
+.pdf-export-container .leertaaklab-logo-img,
+.leertaaklab-logo-img,
+.pdf-export-container .voorblad-leertaaklab-logo img,
+.voorblad-leertaaklab-logo img {
+  display: block;
+  width: auto;
+  max-width: 128px;
+  max-height: 52px;
+  object-fit: contain;
+}
+
+.leertaaklab-logo-fallback {
+  display: none;
+  color: #111111;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Schoollogo linksboven behoudt verhouding */
+.pdf-export-container .schoollogo-afbeelding,
+.schoollogo-afbeelding,
+.pdf-export-container .voorblad-logo-vak img,
+.voorblad-logo-vak img {
+  width: auto;
+  max-width: 138px;
+  max-height: 58px;
+  object-fit: contain;
+}
+
+/* Voorblad: geen gouden lijn onderaan */
+.pdf-export-container .voorblad-footerlijn,
+.voorblad-footerlijn {
+  display: none !important;
+  border-top: 0 !important;
+}
+
+/* Banner: niet uitrekken of samendrukken */
+.pdf-export-container .voorblad-banner,
+.voorblad-banner {
+  margin-top: auto;
+  width: 100%;
+  height: 155px;
+  border-top: 0 !important;
+  background: transparent;
+  overflow: visible;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.pdf-export-container .voorblad-banner.met-foto,
+.voorblad-banner.met-foto {
+  height: 155px;
+}
+
+.pdf-export-container .voorblad-banner-afbeelding,
+.voorblad-banner-afbeelding,
+.pdf-export-container .voorblad-banner img,
+.voorblad-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 155px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Colofon: geen gouden onderlijn en geen gouden marge-lijn */
+.pdf-export-container .colofon-kaart,
+.colofon-kaart {
+  border-bottom: 0 !important;
+}
+
+.pdf-export-container .colofon-marge,
+.colofon-marge {
+  display: none !important;
+}
+
+.pdf-export-container .colofon-kaart,
+.colofon-kaart {
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+}
+
+/* Iets meer lucht op het voorblad als er een banner staat */
+.pdf-export-container .voorblad-midden,
+.voorblad-midden {
+  padding-bottom: 1.2rem;
+}
+
+/* Mobiele preview */
+@media (max-width: 640px) {
+  .pdf-export-container .voorblad-banner,
+  .voorblad-banner,
+  .pdf-export-container .voorblad-banner.met-foto,
+  .voorblad-banner.met-foto {
+    height: 125px;
+  }
+
+  .pdf-export-container .voorblad-banner-afbeelding,
+  .voorblad-banner-afbeelding,
+  .pdf-export-container .voorblad-banner img,
+  .voorblad-banner img {
+    max-height: 125px;
+  }
+}
+
+
+/* =====================================
+   BROWSER PRINT PDF
+   Preview = PDF. Geen html2canvas-raster meer.
+   Tekst blijft scherp, CSS blijft leidend.
+===================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  body.print-stap8-werkboek *,
+  body.print-stap8-preview * {
+    visibility: hidden !important;
+  }
+
+  body.print-stap8-werkboek .pdf-export-laag,
+  body.print-stap8-werkboek .pdf-export-laag *,
+  body.print-stap8-preview .pdf-export-laag,
+  body.print-stap8-preview .pdf-export-laag * {
+    visibility: visible !important;
+  }
+
+  body.print-stap8-werkboek .pdf-export-laag,
+  body.print-stap8-preview .pdf-export-laag {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    z-index: 999999 !important;
+    pointer-events: none !important;
+  }
+
+  body.print-stap8-werkboek .pdf-export-container,
+  body.print-stap8-preview .pdf-export-container {
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  body.print-stap8-preview .pdf-export-container > * {
+    display: none !important;
+  }
+
+  body.print-stap8-preview .pdf-export-container > .voorblad-a4,
+  body.print-stap8-preview .pdf-export-container > .colofon-preview {
+    display: flex !important;
+  }
+
+  body.print-stap8-werkboek .voorblad-a4,
+  body.print-stap8-werkboek .colofon-preview,
+  body.print-stap8-werkboek .werkboekpagina-a4,
+  body.print-stap8-preview .voorblad-a4,
+  body.print-stap8-preview .colofon-preview,
+  body.print-stap8-preview .werkboekpagina-a4 {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.print-stap8-werkboek .pdf-export-container > :last-child,
+  body.print-stap8-preview .pdf-export-container > :last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  body.print-stap8-werkboek .voorblad-footerlijn,
+  body.print-stap8-preview .voorblad-footerlijn,
+  body.print-stap8-werkboek .voorblad-banner,
+  body.print-stap8-preview .voorblad-banner,
+  body.print-stap8-werkboek .colofon-kaart,
+  body.print-stap8-preview .colofon-kaart {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.print-stap8-werkboek .werkboek-icoon,
+  body.print-stap8-preview .werkboek-icoon,
+  body.print-stap8-werkboek img,
+  body.print-stap8-preview img {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* =====================================
+   PRINTKEUZE + LEERLINGGEGEVENS VOORBLAD
+===================================== */
+
+.stap8-drie-kolommen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.print-deeltaken-keuze {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eeeeee;
+}
+
+.print-deeltaken-kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.print-deeltaken-kop strong {
+  color: #111111;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.print-deeltaken-kop div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-mini {
+  padding: 0.35rem 0.55rem !important;
+  font-size: 0.76rem !important;
+  line-height: 1 !important;
+}
+
+.print-deeltaken-lijst {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.print-deeltaak-regel {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #374151;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.print-deeltaak-regel input {
+  width: 16px;
+  height: 16px;
+}
+
+.voorblad-leerlinggegevens {
+  max-width: 430px;
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.voorblad-leerlinggegevens div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 0.8rem;
+  align-items: end;
+}
+
+.voorblad-leerlinggegevens strong {
+  color: #737373;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.voorblad-leerlinggegevens span {
+  min-height: 1.05rem;
+  border-bottom: 1px solid #cfd4dc;
+  color: #111111;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 640px) {
+  .stap8-drie-kolommen {
+    grid-template-columns: 1fr;
+  }
+
+  .print-deeltaken-kop {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .voorblad-leerlinggegevens div {
+    grid-template-columns: 1fr;
+    gap: 0.18rem;
+  }
+}
+
+@media print {
+  body.print-stap8-werkboek .voorblad-leerlinggegevens,
+  body.print-stap8-preview .voorblad-leerlinggegevens {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+
+/* =====================================
+   EXPORTBASIS
+   De preview is de bron voor de PDF.
+   Niet exporteren via html2canvas: dat maakt tekst onscherp.
+   De huidige route gebruikt browser-print; later kan dezelfde
+   .pdf-export-container server-side door Playwright worden gerenderd.
+===================================== */
+

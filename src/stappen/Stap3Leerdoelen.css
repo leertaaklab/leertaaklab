@@ -1,0 +1,553 @@
+/* =====================================
+   STAP 3 · OPSCHONING CONTEXT EN LOGICA
+===================================== */
+
+.stap3 .onderwijscontext-kaart {
+  background: #ffffff !important;
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 1.25rem 0 !important;
+  margin: 0 0 1.5rem 0 !important;
+}
+
+.stap3 .onderwijscontext-kaart h3 {
+  margin: 0 0 1rem 0 !important;
+
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #111111 !important;
+}
+
+.stap3 .context-regel {
+  display: grid !important;
+  grid-template-columns: 160px 1fr !important;
+  gap: 1rem !important;
+
+  padding: 0.55rem 0 !important;
+  border-top: 1px solid #f3f4f6 !important;
+}
+
+.stap3 .context-regel:first-of-type {
+  border-top: none !important;
+}
+
+.stap3 .context-label {
+  color: #6b7280 !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+}
+
+.stap3 .context-waarde {
+  color: #111111 !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+/* Onderwijsanalyse */
+
+.stap3 .onderwijscontext-kaart ul {
+  margin: 0 !important;
+  padding-left: 1.25rem !important;
+}
+
+.stap3 .onderwijscontext-kaart li {
+  color: #4b5563 !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+/* Sterk aanbevolen goud */
+
+.stap3 .badge.sterk {
+  background: rgba(201, 162, 39, 0.12) !important;
+  border: 1px solid rgba(201, 162, 39, 0.35) !important;
+  color: #9a7b11 !important;
+
+  border-radius: 999px !important;
+  padding: 0.22rem 0.6rem !important;
+
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+}
+
+/* Passend en overig rustiger */
+
+.stap3 .badge.passend,
+.stap3 .badge.overig {
+  background: transparent !important;
+  border: none !important;
+  color: #6b7280 !important;
+
+  padding: 0 !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+}
+
+/* Leerdoelkaarten rustiger */
+
+.stap3 .doelkaart {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #f3f4f6 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 1rem 0 !important;
+  margin: 0 !important;
+}
+
+.stap3 .doelkaart-kop {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.85rem !important;
+}
+
+.stap3 .doelkaart input[type="checkbox"] {
+  margin-top: 0.25rem !important;
+  accent-color: #c9a227 !important;
+}
+
+.stap3 .doelkaart-meta {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  flex-wrap: wrap !important;
+
+  margin-bottom: 0.35rem !important;
+}
+
+.stap3 .doel-code {
+  color: #6b7280 !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+}
+
+.stap3 .doel-titel {
+  color: #111111 !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.stap3 .doel-tekst-kort {
+  color: #4b5563 !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+
+/* Vakgroepen gelijk aan ontwerpstudio */
+
+.stap3 .vakgroep-blok {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.stap3 .vakgroep-header {
+  list-style: none !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  gap: 1rem !important;
+  align-items: center !important;
+
+  padding: 1rem 0 !important;
+  cursor: pointer !important;
+}
+
+.stap3 .vakgroep-header::-webkit-details-marker {
+  display: none !important;
+}
+
+.stap3 .vakgroep-header strong {
+  color: #111111 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+.stap3 .vakgroep-info,
+.stap3 .vakgroep-teller {
+  color: #6b7280 !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+}
+
+/* Onderwijslogica zelfde lijn als stap 4 */
+
+.stap3 .cluster-overzicht {
+  margin-top: 1rem !important;
+  border-top: 1px solid #e5e7eb !important;
+}
+
+.stap3 .cluster-rij {
+  border-bottom: 1px solid #e5e7eb !important;
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.stap3 .cluster-rij summary {
+  position: relative !important;
+
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  grid-template-areas:
+    "titel doelen"
+    "bronnen doelen" !important;
+
+  gap: 0.25rem 1rem !important;
+  align-items: start !important;
+
+  padding: 1rem 2rem 1rem 0 !important;
+
+  list-style: none !important;
+  cursor: pointer !important;
+}
+
+.stap3 .cluster-rij summary::-webkit-details-marker {
+  display: none !important;
+}
+
+.stap3 .cluster-rij summary span:nth-child(1) {
+  grid-area: titel !important;
+  color: #111111 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+.stap3 .cluster-rij summary span:nth-child(2) {
+  grid-area: doelen !important;
+  justify-self: end !important;
+
+  color: #111111 !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+}
+
+.stap3 .cluster-rij summary span:nth-child(2)::before {
+  content: "[" !important;
+  color: #9ca3af !important;
+}
+
+.stap3 .cluster-rij summary span:nth-child(2)::after {
+  content: " doelen]" !important;
+  color: #9ca3af !important;
+}
+
+.stap3 .cluster-rij summary span:nth-child(3) {
+  grid-area: bronnen !important;
+
+  color: #6b7280 !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+}
+
+.stap3 .cluster-rij summary::after {
+  content: "+" !important;
+  position: absolute !important;
+  right: 0 !important;
+  top: 1rem !important;
+
+  color: #6b7280 !important;
+  font-size: 1.2rem !important;
+  font-weight: 400 !important;
+}
+
+.stap3 .cluster-rij[open] > summary::after {
+  content: "−" !important;
+}
+/* =====================================
+   STAP 3 · BLAUWE VAKKEN WEG
+===================================== */
+
+/* Vak-/moduleblokken volledig wit en strak */
+.stap3 .vakgroep-blok {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Gesloten regel zelf ook wit */
+.stap3 .vakgroep-header {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+
+  border: none !important;
+  box-shadow: none !important;
+
+  min-height: auto !important;
+  padding: 1rem 2rem 1rem 0 !important;
+
+  position: relative !important;
+
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  gap: 1rem !important;
+  align-items: start !important;
+
+  list-style: none !important;
+  cursor: pointer !important;
+}
+
+/* Standaard driehoekje weg */
+.stap3 .vakgroep-header::-webkit-details-marker {
+  display: none !important;
+}
+
+.stap3 .vakgroep-header::marker {
+  content: "" !important;
+  display: none !important;
+}
+
+/* Inhoud onder geopende vakgroep ook wit */
+.stap3 .vakgroep-blok > .keuze-samenvatting {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+
+  border: none !important;
+  border-top: 1px solid #f3f4f6 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 1rem 0 !important;
+  margin: 0 !important;
+}
+
+/* Tekst in de vakgroep rustiger */
+.stap3 .vakgroep-header strong {
+  color: #111111 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+.stap3 .vakgroep-info {
+  color: #6b7280 !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  margin-top: 0.25rem !important;
+}
+
+.stap3 .vakgroep-teller {
+  color: #6b7280 !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  white-space: nowrap !important;
+}
+
+/* Plus/min netjes rechts zetten */
+.stap3 .vakgroep-header::after {
+  content: "+" !important;
+
+  position: absolute !important;
+  right: 0 !important;
+  top: 1rem !important;
+
+  color: #6b7280 !important;
+  font-size: 1.2rem !important;
+  font-weight: 400 !important;
+}
+
+.stap3 .vakgroep-blok[open] > .vakgroep-header::after {
+  content: "−" !important;
+}
+
+/* Oude plus/marker links onderaan voorkomen */
+.stap3 .vakgroep-header > span:not(.vakgroep-teller) {
+  display: none !important;
+}
+/* =====================================
+   STAP 3 · STERK AANBEVOLEN ALS GOUDEN TEKST
+===================================== */
+
+.stap3 .badge.sterk {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  color: #c9a227 !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+/* Eventuele haakjes vanuit eerdere badge-styling verwijderen */
+.stap3 .badge.sterk::before,
+.stap3 .badge.sterk::after {
+  content: none !important;
+  display: none !important;
+}
+/* =====================================
+   STAP 3 · GESELECTEERDE LEERDOELEN WIT
+===================================== */
+
+.stap3 .cluster-doelen,
+.stap3 .cluster-doelkaart {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Elk geselecteerd leerdoel als rustige regel */
+.stap3 .cluster-doelkaart {
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+
+  padding: 1rem 0 !important;
+  margin: 0 !important;
+}
+
+/* Eerste regel niet dubbel zwaar */
+.stap3 .cluster-doelkaart:first-child {
+  border-top: 1px solid #e5e7eb !important;
+}
+
+/* Code en tekst rustiger */
+.stap3 .cluster-meta strong {
+  color: #111111 !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+}
+
+.stap3 .cluster-tekst {
+  color: #4b5563 !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+
+/* Verwijderknop minder als rode pil */
+.stap3 .verwijder-knop {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  color: #9ca3af !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+
+  padding: 0 !important;
+}
+
+.stap3 .verwijder-knop:hover {
+  color: #111111 !important;
+}
+/* =====================================
+   STAP 3 · LOGICA-ICOON KLEIN HOUDEN
+===================================== */
+
+.stap3 .onderwijslogica-samenvatting .logica-icoon,
+.main .stap3 .onderwijslogica-samenvatting img.logica-icoon {
+  width: 14px !important;
+  height: 14px !important;
+  max-width: 14px !important;
+  min-width: 14px !important;
+
+  display: block !important;
+  object-fit: contain !important;
+
+  margin-top: 0.25rem !important;
+  opacity: 0.55 !important;
+}
+/* =====================================
+   STAP 3 · ONDERWIJSLOGICA MET CLUSTERICONEN
+===================================== */
+
+.main .stap3 .onderwijslogica-samenvatting {
+  border-top: 1px solid #e5e7eb !important;
+}
+
+.main .stap3 .logica-regel {
+  display: grid !important;
+  grid-template-columns: 18px 1fr !important;
+  gap: 0.85rem !important;
+
+  padding: 1rem 0 !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.main .stap3 .logica-icoon {
+  width: 15px !important;
+  height: 15px !important;
+  max-width: 15px !important;
+  min-width: 15px !important;
+
+  display: block !important;
+  object-fit: contain !important;
+
+  margin-top: 0.25rem !important;
+  opacity: 0.6 !important;
+}
+
+.main .stap3 .logica-kop {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 1rem !important;
+  align-items: baseline !important;
+}
+
+.main .stap3 .logica-kop strong {
+  color: #111111 !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+.main .stap3 .logica-kop span {
+  color: #6b7280 !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  white-space: nowrap !important;
+}
+
+.main .stap3 .logica-kop span::before {
+  content: "[" !important;
+  color: #9ca3af !important;
+}
+
+.main .stap3 .logica-kop span::after {
+  content: "]" !important;
+  color: #9ca3af !important;
+}
+
+.main .stap3 .logica-bronnen {
+  margin-top: 0.2rem !important;
+
+  color: #6b7280 !important;
+  font-size: 0.88rem !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+
+.main .stap3 .logica-regel p {
+  margin: 0.35rem 0 0 0 !important;
+
+  color: #6b7280 !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+}

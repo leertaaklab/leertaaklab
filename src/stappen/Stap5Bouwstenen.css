@@ -1,0 +1,497 @@
+/* =====================================
+   STAP 5 · BOUWSTENEN VOOR LEREN
+   Alleen stap-specifieke uitzonderingen
+===================================== */
+
+.stap5 {
+  color: #111111;
+}
+/* =====================================
+   STAP 5 · BOUWSTENEN VOOR LEREN
+===================================== */
+
+.stap5 {
+  color: #111111;
+}
+
+/* Zelfde contextoverzicht als stap 4 */
+
+.stap5 .context-regel {
+  display: grid !important;
+  grid-template-columns: 160px 1fr !important;
+  gap: 1rem !important;
+
+  padding: 0.55rem 0 !important;
+  border-top: 1px solid #f3f4f6 !important;
+}
+
+.stap5 .context-regel:first-of-type {
+  border-top: none !important;
+}
+
+.stap5 .context-label {
+  color: #6b7280 !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+}
+
+.stap5 .context-waarde {
+  color: #111111 !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+/* =====================================
+   STAP 5 · BOUWSTENENLIJST ALS STAP 4
+===================================== */
+
+/* Bouwstenen controleren-blok rustiger */
+.main .stap5 #stap5-bouwstenen-controleren {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 1.1rem 0 !important;
+  margin: 0 !important;
+}
+
+/* De lijst met handelingsclusters */
+.main .stap5 .clusterkaart.deeltaak-kaart {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Summary = rustige regel zoals stap 4 */
+.main .stap5 .clusterkaart.deeltaak-kaart > summary {
+  position: relative !important;
+
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  grid-template-areas:
+    "titel info" !important;
+
+  gap: 1rem !important;
+  align-items: center !important;
+
+  padding: 1rem 2rem 1rem 0 !important;
+
+  list-style: none !important;
+  list-style-type: none !important;
+  cursor: pointer !important;
+}
+
+/* Standaard driehoekje weg */
+.main .stap5 .clusterkaart.deeltaak-kaart > summary::-webkit-details-marker {
+  display: none !important;
+}
+
+.main .stap5 .clusterkaart.deeltaak-kaart > summary::marker {
+  content: "" !important;
+  display: none !important;
+}
+
+/* Clusternaam */
+.main .stap5 .clusterkaart.deeltaak-kaart > summary strong {
+  grid-area: titel !important;
+
+  color: #111111 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+/* Leerdoelen + vakken rechts */
+.main .stap5 .clusterkaart.deeltaak-kaart > summary span {
+  grid-area: info !important;
+  justify-self: end !important;
+
+  color: #6b7280 !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  white-space: nowrap !important;
+}
+
+/* Plus/min rechts */
+.main .stap5 .clusterkaart.deeltaak-kaart > summary::after {
+  content: "+" !important;
+
+  position: absolute !important;
+  right: 0 !important;
+  top: 1rem !important;
+
+  color: #6b7280 !important;
+  font-size: 1.2rem !important;
+  font-weight: 400 !important;
+}
+
+.main .stap5 .clusterkaart.deeltaak-kaart[open] > summary::after {
+  content: "−" !important;
+}
+
+/* Open gedeelte zonder blauwe kaart */
+.main .stap5 .clusterkaart .cluster-doelen,
+.main .stap5 .clusterkaart .cluster-doelkaart,
+.main .stap5 .clusterkaart .summary-box {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Inhoud onder geopend cluster */
+.main .stap5 .clusterkaart .cluster-doelkaart {
+  padding: 1rem 0 !important;
+  margin: 0 !important;
+  border-top: 1px solid #f3f4f6 !important;
+}
+
+/* Meta-regel bovenin open cluster rustiger */
+.main .stap5 .cluster-meta {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+
+  margin-bottom: 1rem !important;
+}
+
+.main .stap5 .cluster-meta strong {
+  color: #111111 !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+}
+
+.main .stap5 .cluster-code {
+  color: #6b7280 !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+}
+
+/* Context en vakbijdragen binnen open cluster */
+.main .stap5 .cluster-context p,
+.main .stap5 .context-uitleg,
+.main .stap5 .cluster-tekst p,
+.main .stap5 .summary-box p {
+  color: #4b5563 !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+
+/* Vakblokken rustiger */
+.main .stap5 .leerdoelen-compactblok {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  margin: 1rem 0 0 0 !important;
+  padding: 1rem 0 0 0 !important;
+}
+
+.main .stap5 .leerdoelen-compact-header {
+  margin-bottom: 0.75rem !important;
+}
+
+.main .stap5 .leerdoelen-compact-header strong {
+  color: #111111 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+.main .stap5 .leerdoelen-compact-header p {
+  color: #6b7280 !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+}
+
+/* Leerdoelrijen zonder blauwe kaart */
+.main .stap5 .leerdoel-compact-rij {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #f3f4f6 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  padding: 1rem 0 !important;
+  margin: 0 !important;
+}
+
+/* Code als subtiel label */
+.main .stap5 .leerdoel-compact-meta {
+  display: inline-block !important;
+
+  color: #6b7280 !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+
+  margin-bottom: 0.5rem !important;
+}
+
+.main .stap5 .leerdoel-compact-meta::before {
+  content: "[" !important;
+  color: #9ca3af !important;
+}
+
+.main .stap5 .leerdoel-compact-meta::after {
+  content: "]" !important;
+  color: #9ca3af !important;
+}
+
+/* Invulvelden zelf minder zwaar */
+.main .stap5 input,
+.main .stap5 textarea,
+.main .stap5 select,
+.main .stap5 .form-input,
+.main .stap5 .tekstveld-groot {
+  background: #ffffff !important;
+  color: #4b5563 !important;
+
+  border: 1px solid #e5e7eb !important;
+  border-radius: 10px !important;
+
+  font-size: 0.98rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  font-family: inherit !important;
+
+  box-shadow: none !important;
+}
+
+/* Labels mogen iets steviger blijven */
+.main .stap5 .form-label {
+  color: #111111 !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+}
+
+/* Verwijderknopje rechts rustiger */
+.main .stap5 .leerdoel-verwijder {
+  background: transparent !important;
+  color: #9ca3af !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+
+  box-shadow: none !important;
+}
+
+.main .stap5 .leerdoel-verwijder:hover {
+  color: #111111 !important;
+}
+
+/* Stap 5 · Knoppen ontwerpstudio */
+
+.main .stap5 .btn-primary,
+.main .stap5 .btn-secondary {
+  background: #ffffff !important;
+  color: #111111 !important;
+
+  border: 1px solid #c9a227 !important;
+  border-radius: 10px !important;
+
+  box-shadow: none !important;
+
+  font-weight: 600 !important;
+}
+
+.main .stap5 .btn-primary:hover,
+.main .stap5 .btn-secondary:hover {
+  background: #faf7eb !important;
+  border-color: #c9a227 !important;
+}
+/* =====================================
+   STAP 5 · TEKSTGEWICHT EN GROOTTE FIJNER
+===================================== */
+
+/* Hoofdkoppen binnen de stap iets rustiger */
+.main .stap5 h3,
+.main .stap5 .keuze-toggle {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #111111 !important;
+}
+
+/* Clusterregel */
+.main .stap5 .clusterkaart.deeltaak-kaart > summary strong {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #111111 !important;
+}
+
+.main .stap5 .clusterkaart.deeltaak-kaart > summary span {
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  color: #6b7280 !important;
+}
+
+/* Gewone inhoudstekst */
+.main .stap5 p,
+.main .stap5 .cluster-context p,
+.main .stap5 .context-uitleg,
+.main .stap5 .summary-box p {
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  color: #4b5563 !important;
+  line-height: 1.6 !important;
+}
+
+/* Labels boven invulvelden iets kleiner */
+.main .stap5 .form-label {
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  color: #111111 !important;
+}
+
+/* Invultekst niet vet en niet te groot */
+.main .stap5 input,
+.main .stap5 textarea,
+.main .stap5 select,
+.main .stap5 .form-input,
+.main .stap5 .tekstveld-groot {
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  color: #4b5563 !important;
+  line-height: 1.55 !important;
+}
+
+/* Code-badge zoals [1A] minder opvallend */
+.main .stap5 .leerdoel-compact-meta {
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  color: #6b7280 !important;
+}
+/* Code-badge [2B] zonder blauw rondje */
+.main .stap5 .leerdoel-code,
+.main .stap5 .leerdoel-badge,
+.main .stap5 .leerdoel-compact-meta {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 0.5rem 0 !important;
+
+  color: #6b7280 !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+}
+/* =====================================
+   STAP 5 · BOUWSTENEN MET CLUSTERICONEN
+===================================== */
+
+.stap5 .clusterkaart.deeltaak-kaart > summary.bouwsteen-summary {
+  list-style: none !important;
+  cursor: pointer !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+
+  width: 100% !important;
+  padding: 1rem 0 !important;
+  margin: 0 !important;
+
+  background: #ffffff !important;
+  border: none !important;
+}
+
+.stap5 .bouwsteen-summary::-webkit-details-marker {
+  display: none !important;
+}
+
+.stap5 .bouwsteen-summary::marker {
+  content: "" !important;
+}
+
+.stap5 .bouwsteen-summary-links {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.85rem !important;
+
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.stap5 .bouwsteen-cluster-icoon {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  min-width: 16px !important;
+
+  flex: 0 0 16px !important;
+  object-fit: contain !important;
+
+  margin-top: 0.15rem !important;
+  opacity: 0.6 !important;
+}
+
+.stap5 .bouwsteen-titelblok {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.2rem !important;
+
+  min-width: 0 !important;
+}
+
+.stap5 .bouwsteen-titelblok strong {
+  color: #111111 !important;
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+.stap5 .bouwsteen-titelblok span {
+  color: #6b7280 !important;
+  font-size: 0.88rem !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+
+.stap5 .bouwsteen-summary-rechts {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.9rem !important;
+
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+
+  color: #6b7280 !important;
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+}
+
+.stap5 .bouwsteen-summary::after {
+  content: "+" !important;
+  color: #6b7280 !important;
+  font-size: 1.15rem !important;
+  font-weight: 400 !important;
+  margin-left: 0.75rem !important;
+}
+
+.stap5 details[open] > .bouwsteen-summary::after {
+  content: "−" !important;
+}
+/* Stap 6 · blauwe pil weg */
+.stap6 .cluster-toggle-tekst {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #111111 !important;
+  font-weight: 600 !important;
+}

@@ -1,0 +1,175 @@
+/* WerkbladMockup.css */
+
+.werkblad-preview-scherm {
+  min-height: 100vh;
+  background: #f3f4f6;
+  padding: 3rem 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.werkblad-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: 32mm 1fr;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
+  color: #111827;
+}
+
+.werkblad-marge {
+  border-right: 1px solid #e5e7eb;
+  padding-top: 28mm;
+  display: flex;
+  justify-content: center;
+}
+
+.werkblad-marge img {
+  width: 26px;
+  height: 26px;
+  opacity: 0.9;
+}
+
+.werkblad-inhoud {
+  padding: 24mm 22mm 18mm 16mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.werkblad-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #c9a227;
+}
+
+.werkblad-meta {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.werkblad-header h1 {
+  margin: 0 0 1rem;
+  font-size: 1.8rem;
+  line-height: 1.15;
+  font-weight: 750;
+  color: #111827;
+}
+
+.werkblad-intro {
+  margin: 0 0 2rem;
+  max-width: 95%;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #374151;
+}
+
+.werkblad-sectie {
+  display: grid;
+  grid-template-columns: 4px 1fr;
+  gap: 0.9rem;
+  margin-bottom: 1.55rem;
+}
+
+.sectie-accent {
+  background: #c9a227;
+  width: 3px;
+  min-height: 1.7rem;
+  margin-top: 0.1rem;
+}
+
+.werkblad-sectie h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.werkblad-sectie p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #374151;
+}
+
+.vraagblok {
+  margin-bottom: 1.2rem;
+}
+
+.vraagblok .vraag {
+  margin-bottom: 0.5rem;
+  font-weight: 650;
+  color: #111827;
+}
+
+.schrijflijnen {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.schrijflijnen span {
+  display: block;
+  height: 1.1rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.werkblad-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.84rem;
+}
+
+.werkblad-tabel th,
+.werkblad-tabel td {
+  border: 1px solid #d1d5db;
+  text-align: left;
+  vertical-align: top;
+}
+
+.werkblad-tabel th {
+  padding: 0.55rem;
+  font-weight: 700;
+  background: #ffffff;
+}
+
+.werkblad-tabel td {
+  height: 2.6rem;
+  padding: 0.5rem;
+}
+
+.werkblad-footer {
+  margin-top: auto;
+  padding-top: 1.2rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+/* Printvriendelijk */
+
+@media print {
+  body {
+    margin: 0;
+    background: #ffffff;
+  }
+
+  .werkblad-preview-scherm {
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .werkblad-a4 {
+    box-shadow: none;
+    width: 210mm;
+    min-height: 297mm;
+  }
+}

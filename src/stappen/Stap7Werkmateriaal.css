@@ -1,0 +1,1013 @@
+/* =========================================================
+   STAP 7 · WERKBLADLAB
+   Schone CSS · Werkbladeditor + leerlingpreview
+   ========================================================= */
+
+   .stap7 {
+    max-width: 1100px;
+  
+    --ll-goud: #c9a227;
+    --ll-accent: #c9a227;
+    --ll-tekst: #111827;
+    --ll-tekst-zacht: #374151;
+    --ll-grijs: #6b7280;
+    --ll-lijn: #e5e7eb;
+    --ll-lijn-donker: #d1d5db;
+    --ll-licht: #f9fafb;
+    --ll-goudlicht: #fffaf0;
+  }
+  
+  /* =========================================================
+     ALGEMENE LAYOUT
+     ========================================================= */
+  
+  .stap7 .werkblad-werkruimte {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 18px;
+    align-items: start;
+  }
+  
+  .stap7 .werkblad-kolom,
+  .stap7 .werkblad-basiskaart,
+  .stap7 .bouwstenen-editor,
+  .stap7 .leerlingpreview-blok {
+    background: #ffffff;
+    border: 1px solid var(--ll-lijn);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  
+  .stap7 h3,
+  .stap7 h4 {
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .werkblad-kolom h3,
+  .stap7 .werkblad-editor-header h3,
+  .stap7 .materiaalbibliotheek-sectie h3,
+  .stap7 .hulpbronnen-lijst h3 {
+    margin: 0 0 6px;
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .lege-melding,
+  .stap7 .materiaal-placeholder,
+  .stap7 .matchtekst,
+  .stap7 .preview-route-label {
+    color: var(--ll-grijs);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  
+  /* =========================================================
+     LIJSTEN · DEELTAKEN EN OEFENINGEN
+     ========================================================= */
+  
+  .stap7 .stap7-lijst {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  
+  .stap7 .stap7-lijstkaart {
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid var(--ll-lijn);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    box-shadow: none;
+  }
+  
+  .stap7 .stap7-lijstkaart:hover {
+    border-color: var(--ll-goud);
+  }
+  
+  .stap7 .stap7-lijstkaart.actief {
+    border-color: var(--ll-goud);
+    background: var(--ll-goudlicht);
+  }
+  
+  .stap7 .stap7-lijstkaart strong {
+    display: block;
+    color: var(--ll-tekst);
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  
+  .stap7 .stap7-lijstkaart span {
+    display: block;
+    color: var(--ll-grijs);
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  
+  /* =========================================================
+     WERKBLAD EDITOR
+     ========================================================= */
+  
+  .stap7 .werkblad-editor {
+    margin-top: 18px;
+  }
+  
+  .stap7 .werkblad-editor-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  
+  .stap7 .werkblad-basiskaart {
+    display: grid;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  
+  .stap7 .werkblad-editor-veld {
+    display: grid;
+    gap: 6px;
+  }
+  
+  .stap7 .werkblad-editor-veld strong,
+  .stap7 .array-editor strong,
+  .stap7 .begrippen-editor strong {
+    color: var(--ll-tekst);
+    font-size: 0.9rem;
+  }
+  
+  .stap7 .werkblad-editor-veld input,
+  .stap7 .werkblad-editor-veld select,
+  .stap7 .werkblad-editor-veld textarea,
+  .stap7 .array-editor input,
+  .stap7 .begrip-regel input {
+    width: 100%;
+    border: 1px solid var(--ll-lijn-donker);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--ll-tekst);
+    background: #ffffff;
+  }
+  
+  .stap7 .werkblad-editor-veld textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+  
+  .stap7 .werkblad-editor-veld input:focus,
+  .stap7 .werkblad-editor-veld select:focus,
+  .stap7 .werkblad-editor-veld textarea:focus,
+  .stap7 .array-editor input:focus,
+  .stap7 .begrip-regel input:focus {
+    outline: none;
+    border-color: var(--ll-goud);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+  }
+  
+  /* =========================================================
+     ROUTES
+     ========================================================= */
+  
+  .stap7 .werkblad-routeblok {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ll-lijn);
+  }
+  
+  .stap7 .werkblad-routeblok strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .route-keuze-rij {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .stap7 .route-keuze-knop {
+    background: #ffffff;
+    border: 1px solid var(--ll-lijn-donker);
+    border-radius: 999px;
+    padding: 7px 12px;
+    color: var(--ll-tekst-zacht);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  
+  .stap7 .route-keuze-knop:hover {
+    border-color: var(--ll-goud);
+  }
+  
+  .stap7 .route-keuze-knop.actief {
+    border-color: var(--ll-goud);
+    background: var(--ll-goudlicht);
+    color: var(--ll-tekst);
+    font-weight: 600;
+  }
+  
+  /* =========================================================
+     LAB-ASSISTENT
+     ========================================================= */
+  
+  .stap7 .lab-assistent-blok {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--ll-lijn);
+    border-radius: 16px;
+    background: #ffffff;
+  }
+  
+  .stap7 .lab-assistent-blok strong {
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .lab-assistent-blok p {
+    margin: 4px 0 0;
+    color: var(--ll-grijs);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  
+  /* =========================================================
+     MATERIAALBIBLIOTHEEK
+     ========================================================= */
+  
+  .stap7 .bouwstenen-editor {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  
+  .stap7 .materiaalbibliotheek {
+    display: grid;
+    gap: 18px;
+  }
+  
+  .stap7 .materiaalbibliotheek-sectie {
+    display: grid;
+    gap: 8px;
+  }
+  
+  .stap7 .materiaalbibliotheek-sectie h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  
+  .stap7 .materiaalbibliotheek-sectie p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--ll-grijs);
+  }
+  
+  .stap7 .materiaal-tegels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .stap7 .materiaal-tegel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 7px 10px;
+    background: #ffffff;
+    border: 1px solid var(--ll-lijn-donker);
+    border-radius: 9px;
+    cursor: pointer;
+    color: var(--ll-tekst);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  
+  .stap7 .materiaal-tegel:hover {
+    border-color: var(--ll-goud);
+    background: var(--ll-goudlicht);
+  }
+  
+  .stap7 .materiaal-tegel img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    opacity: 0.82;
+    flex-shrink: 0;
+  }
+  
+  /* =========================================================
+     WERKBLADONDERDELEN / BOUWSTENEN
+     ========================================================= */
+  
+  .stap7 .bouwstenen-lijst {
+    display: grid;
+    gap: 10px;
+  }
+  
+  .stap7 .bouwsteen-editorkaart {
+    background: #ffffff;
+    border: 1px solid var(--ll-lijn);
+    border-radius: 14px;
+    padding: 12px;
+    display: grid;
+    gap: 12px;
+  }
+  
+  .stap7 .bouwsteen-editorkaart-kop {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  .stap7 .bouwsteen-editorkaart-kop span {
+    display: block;
+    color: var(--ll-goud);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+  
+  .stap7 .bouwsteen-editorkaart-kop strong {
+    color: var(--ll-tekst);
+    font-size: 0.9rem;
+  }
+  
+  .stap7 .bouwsteen-acties {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  
+  .stap7 .bouwsteen-acties button {
+    min-height: 1.55rem;
+    border: 1px solid var(--ll-lijn-donker);
+    background: #ffffff;
+    color: var(--ll-tekst-zacht);
+    border-radius: 999px;
+    padding: 0.2rem 0.48rem;
+    font-size: 0.68rem;
+    cursor: pointer;
+  }
+  
+  .stap7 .bouwsteen-acties button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  
+  .stap7 .bouwsteen-acties button:hover:not(:disabled) {
+    border-color: var(--ll-goud);
+  }
+  
+  .stap7 .array-editor,
+  .stap7 .begrippen-editor {
+    display: grid;
+    gap: 8px;
+  }
+  
+  .stap7 .begrip-regel {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+  }
+  
+  /* toekomstige inklapknop voor bouwstenen */
+  .stap7 .bouwsteen-toggle-kop {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .stap7 .bouwsteen-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ll-tekst);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  
+  .stap7 .bouwsteen-toggle span {
+    width: 1rem;
+    color: var(--ll-goud);
+    font-size: 0.65rem;
+  }
+  
+  /* =========================================================
+     HULPBRONNEN · INKLAPBARE LIJST
+     ========================================================= */
+  
+  .stap7 .hulpbronnen-lijst {
+    margin-top: 4px;
+    display: grid;
+    gap: 0;
+  }
+  
+  .stap7 .hulpbronnen-lijst > h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+  
+  .stap7 .hulpbron-editorkaart {
+    border-top: 1px solid var(--ll-lijn);
+    padding: 0.65rem 0;
+  }
+  
+  .stap7 .hulpbron-toggle-kop {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .stap7 .hulpbron-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ll-tekst);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  
+  .stap7 .hulpbron-toggle span {
+    width: 1rem;
+    color: var(--ll-goud);
+    font-size: 0.65rem;
+  }
+  
+  .stap7 .hulpbron-toggle strong {
+    font-size: 0.82rem;
+  }
+  
+  .stap7 .hulpbron-editorkaart .werkblad-editor-veld,
+  .stap7 .hulpbron-editorkaart .array-editor,
+  .stap7 .hulpbron-editorkaart .begrippen-editor {
+    margin-top: 10px;
+  }
+  
+  /* =========================================================
+     LEERLINGPREVIEW · SCHERMBLOK
+     ========================================================= */
+  
+  .stap7 .leerlingpreview-blok {
+    margin-top: 18px;
+  }
+  
+  .stap7 .leerlingpreview-kop {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  
+  .stap7 .leerlingpreview-kop h3 {
+    margin: 0 0 4px;
+  }
+  
+  .stap7 .preview-route-label {
+    margin: 0;
+  }
+  
+  .stap7 .preview-knop {
+    margin: 0.8rem 0 1rem;
+    border: 1px solid var(--ll-goud);
+    background: #ffffff;
+    color: var(--ll-tekst);
+    border-radius: 999px;
+    padding: 0.65rem 1.05rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  
+  .stap7 .preview-knop:hover {
+    background: #faf7ec;
+  }
+  
+  .stap7 .preview-opslaan {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  /* =========================================================
+     A4 WERKBOEKLAYOUT · PREVIEW = EXPORTSTIJL
+     ========================================================= */
+  
+  .stap7 .werkblad-layout-preview-scherm {
+    margin-top: 1.2rem;
+    padding: 1.5rem;
+    background: #f3f4f6;
+    border-radius: 18px;
+    overflow-x: auto;
+    display: grid;
+    gap: 2rem;
+  }
+  
+  .stap7 .werkblad-layout-a4 {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 24mm 1fr;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.16);
+    color: var(--ll-tekst);
+    font-family: inherit;
+  }
+  
+  .stap7 .werkblad-layout-a4 + .werkblad-layout-a4 {
+    margin-top: 0;
+  }
+  
+  .stap7 .werkblad-layout-marge {
+    padding-top: 28mm;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    border-right: none;
+  }
+  
+  .stap7 .werkblad-layout-inhoud {
+    padding: 22mm 22mm 18mm 4mm;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .stap7 .werkblad-layout-header {
+    margin-bottom: 1.4rem;
+  }
+  
+  .stap7 .werkblad-layout-label {
+    margin: 0 0 0.5rem;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .werkblad-layout-meta {
+    display: grid;
+    gap: 0.12rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.66rem;
+    line-height: 1.3;
+    color: var(--ll-grijs);
+  }
+  
+  .stap7 .werkblad-layout-header .werkblad-titel {
+    margin: 0 0 0.35rem !important;
+    max-width: 420px !important;
+    font-size: 0.9rem !important;
+    line-height: 1.18 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--ll-tekst) !important;
+  }
+  
+  .stap7 .werkblad-layout-intro {
+    margin: 0 0 1.45rem;
+    max-width: 540px;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--ll-tekst-zacht);
+  }
+  
+  /* Secties binnen A4 */
+  
+  .stap7 .werkblad-layout-sectie {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3px 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
+    align-items: start;
+  }
+  
+  .stap7 .werkblad-layout-icoonvlak {
+    position: absolute;
+    left: -8mm;
+    top: 0.42rem;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+  }
+  
+  .stap7 .werkblad-layout-icoonvlak img {
+    width: 14px;
+    height: 14px;
+    max-width: 14px;
+    max-height: 14px;
+    object-fit: contain;
+    display: block;
+    opacity: 0.82;
+  }
+  
+  .stap7 .werkblad-layout-accent {
+    width: 3px;
+    min-height: 1.45rem;
+    background: var(--ll-goud);
+    border-radius: 999px;
+    margin-top: 0.08rem;
+  }
+  
+  .stap7 .werkblad-layout-sectie-inhoud h2,
+  .stap7 .werkblad-layout-sectie-inhoud h3,
+  .stap7 .werkblad-sectietitel {
+    margin: 0 0 0.18rem;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .werkblad-layout-sectie-inhoud h4 {
+    margin: 0 0 0.3rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .werkblad-layout-sectie-inhoud p,
+  .stap7 .werkblad-layout-sectie-inhoud li {
+    margin: 0 0 0.4rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--ll-tekst-zacht);
+  }
+  
+  .stap7 .werkblad-checklist,
+  .stap7 .werkblad-keuzelijst {
+    margin: 0.35rem 0 0;
+    padding-left: 0;
+    list-style: none;
+    color: var(--ll-tekst-zacht);
+    font-size: 0.72rem;
+    line-height: 1.55;
+  }
+  
+  /* Bouwstenen in A4-preview */
+  
+  .stap7 .werkblad-qr-preview {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    margin-top: 0.35rem;
+  }
+  
+  .stap7 .qr-placeholder {
+    width: 54px;
+    height: 54px;
+    border: 1px solid var(--ll-lijn-donker);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ll-grijs);
+    background: #ffffff;
+  }
+  
+  .stap7 .qr-url {
+    word-break: break-all;
+    color: var(--ll-grijs) !important;
+    font-size: 0.66rem !important;
+  }
+  
+  .stap7 .werkblad-layout-vraagblok {
+    margin-bottom: 1rem;
+  }
+  
+  .stap7 .werkblad-layout-vraag {
+    margin: 0 0 0.4rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--ll-tekst-zacht);
+  }
+  
+  .stap7 .werkblad-layout-schrijflijnen {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.3rem;
+  }
+  
+  .stap7 .werkblad-layout-schrijflijnen span {
+    display: block;
+    height: 1rem;
+    border-bottom: 1px solid var(--ll-lijn-donker);
+  }
+  
+  .stap7 .werkblad-layout-tabel,
+  .stap7 .zelfanalyse-tabel {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.9rem;
+    font-size: 0.7rem;
+  }
+  
+  .stap7 .werkblad-layout-tabel th,
+  .stap7 .werkblad-layout-tabel td,
+  .stap7 .zelfanalyse-tabel th,
+  .stap7 .zelfanalyse-tabel td {
+    border: 1px solid var(--ll-lijn-donker);
+    text-align: left;
+    vertical-align: top;
+  }
+  
+  .stap7 .werkblad-layout-tabel th,
+  .stap7 .zelfanalyse-tabel th {
+    padding: 0.45rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .werkblad-layout-tabel td {
+    height: 2.7rem;
+    padding: 0.45rem;
+    background: #ffffff;
+  }
+  
+  /* Zelfanalyse */
+  
+  .stap7 .zelfanalyse-tabel {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+  
+  .stap7 .zelfanalyse-tabel th {
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 1.5px solid var(--ll-tekst);
+  }
+  
+  .stap7 .zelfanalyse-tabel td {
+    padding: 0.65rem 0.35rem;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--ll-lijn-donker);
+    color: var(--ll-tekst-zacht);
+  }
+  
+  .stap7 .zelfanalyse-tabel th:first-child,
+  .stap7 .zelfanalyse-tabel td:first-child {
+    width: 9mm;
+    text-align: center;
+    color: var(--ll-grijs);
+  }
+  
+  .stap7 .zelfanalyse-tabel th:nth-child(n + 3),
+  .stap7 .zelfanalyse-tabel td:nth-child(n + 3) {
+    width: 20mm;
+    text-align: center;
+  }
+  
+  .stap7 .zelfanalyse-tabel td:nth-child(n + 3) {
+    font-size: 1rem;
+    color: var(--ll-tekst);
+  }
+  
+  /* Kennischeck */
+  
+  .stap7 .kennischeck-lijst {
+    display: grid;
+    gap: 1.45rem;
+    margin-top: 1rem;
+  }
+  
+  .stap7 .kennischeck-vraag {
+    break-inside: avoid;
+  }
+  
+  .stap7 .kennischeck-vraag strong {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--ll-tekst);
+  }
+  
+  /* Mijn route */
+  
+  .stap7 .route-keuze-werkboek {
+    margin-top: 1.35rem;
+  }
+  
+  .stap7 .route-regel {
+    margin-bottom: 1.15rem;
+  }
+  
+  .stap7 .route-titel {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.18rem;
+    font-weight: 600;
+    font-size: 0.58rem;
+    line-height: 1.25;
+    color: var(--ll-tekst);
+  }
+  
+  .stap7 .route-regel p:last-child {
+    margin: 0;
+    padding-left: 1.05rem;
+    max-width: 480px;
+    font-size: 0.62rem;
+    line-height: 1.35;
+    color: var(--ll-tekst-zacht);
+  }
+  
+  .stap7 .route-keuze-vak {
+    margin-top: 2.2rem;
+  }
+  
+  .stap7 .route-keuze-vak strong,
+  .stap7 .route-docent-afspraak strong {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-size: 0.66rem;
+  }
+  
+  .stap7 .route-docent-afspraak {
+    margin-top: 1.4rem;
+  }
+  
+  /* Footer A4 */
+  
+  .stap7 .werkblad-layout-footer {
+    margin-top: auto;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--ll-lijn);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: #9ca3af;
+  }
+  
+  /* =========================================================
+     RESPONSIEF
+     ========================================================= */
+  
+  @media (max-width: 1000px) {
+    .stap7 .werkblad-werkruimte,
+    .stap7 .werkblad-editor-header,
+    .stap7 .lab-assistent-blok,
+    .stap7 .begrip-regel {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+  }
+  
+/* =========================================================
+   AFRONDING STAP 7 · INKLAPBARE BOUWSTENEN + COMPACTE EDITOR
+   Deze regels horen onderaan de CSS te staan en vervangen de oude open kaartstijl.
+   ========================================================= */
+
+.stap7 .bouwstenen-lijst {
+  display: grid;
+  gap: 0;
+  margin-top: 0.25rem;
+}
+
+.stap7 .bouwsteen-editorkaart {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--ll-lijn);
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.stap7 .bouwsteen-editorkaart-kop.bouwsteen-toggle-kop {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stap7 .bouwsteen-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ll-tekst);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.stap7 .bouwsteen-toggle span {
+  width: 1rem;
+  color: var(--ll-goud);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.stap7 .bouwsteen-toggle strong {
+  font-size: 0.82rem;
+  color: var(--ll-tekst);
+}
+
+.stap7 .bouwsteen-editorkaart .werkblad-editor-veld,
+.stap7 .bouwsteen-editorkaart .array-editor {
+  margin-top: 10px;
+}
+
+.stap7 .hulpbron-editorkaart {
+  background: transparent;
+  box-shadow: none;
+}
+
+.stap7 .hulpbron-toggle strong {
+  font-size: 0.82rem;
+  color: var(--ll-tekst);
+}
+
+.stap7 .bouwsteen-acties button {
+  white-space: nowrap;
+}
+
+.stap7 .bouwsteen-acties button:last-child {
+  padding-left: 0.65rem;
+  padding-right: 0.65rem;
+}
+
+.stap7 .materiaalbibliotheek-sectie + .materiaalbibliotheek-sectie {
+  padding-top: 0.25rem;
+}
+
+.stap7 .leerlingpreview-blok .werkblad-layout-preview-scherm {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .stap7 .bouwsteen-editorkaart-kop.bouwsteen-toggle-kop,
+  .stap7 .hulpbron-toggle-kop {
+    grid-template-columns: 1fr;
+  }
+
+  .stap7 .bouwsteen-acties {
+    justify-content: flex-start;
+  }
+}
+.oefening-selectie {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oefening-volgorde {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.oefening-volgorde button {
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
